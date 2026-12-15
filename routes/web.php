@@ -1,9 +1,11 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
-use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Str;
+use Illuminate\Support\Facades\RateLimiter;
+use Illuminate\Support\Facades\Password;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Http\Request;
+use Illuminate\Auth\Events\PasswordReset;
 
 use App\Services\AuthService;
 
@@ -30,6 +32,92 @@ use App\Http\Controllers\AttributeController;
 Route::get('/', function () {
     return view('welcome');
 });
+
+
+/*
+|--------------------------------------------------------------------------
+| LUPA PASSWORD
+|--------------------------------------------------------------------------
+*/
+
+Route::get('/forgot-password', function () {
+    return view('auth.forgot-password');
+})->middleware('guest')->name('password.request');
+
+
+Route::post('/forgot-password', function (Request $request) {
+
+    $request->validate([
+        'email' => ['required', 'email'],
+    ]);
+
+    $status = Password::sendResetLink(
+        $request->only('email')
+    );
+
+    return $status === Password::RESET_LINK_SENT
+        ? back()->with('status', __($status))
+        : back()->withErrors([
+            'email' => __($status),
+        ]);
+
+})->middleware('guest')->name('password.email');
+
+
+/*
+|--------------------------------------------------------------------------
+| RESET PASSWORD
+|--------------------------------------------------------------------------
+*/
+
+Route::get('/reset-password/{token}', function (
+    Request $request,
+    string $token
+) {
+    return view('auth.reset-password', [
+        'token' => $token,
+        'email' => $request->query('email'),
+    ]);
+
+})->middleware('guest')->name('password.reset');
+
+
+Route::post('/reset-password', function (Request $request) {
+
+    $request->validate([
+        'token' => ['required'],
+        'email' => ['required', 'email'],
+        'password' => ['required', 'min:8', 'confirmed'],
+    ]);
+
+    $status = Password::reset(
+        $request->only(
+            'email',
+            'password',
+            'password_confirmation',
+            'token'
+        ),
+
+        function ($user, $password) {
+
+            $user->forceFill([
+                'password' => Hash::make($password),
+            ])->save();
+
+            event(new PasswordReset($user));
+        }
+    );
+
+    return $status === Password::PASSWORD_RESET
+        ? redirect()->route('login')->with(
+            'status',
+            __($status)
+        )
+        : back()->withErrors([
+            'email' => [__($status)],
+        ]);
+
+})->middleware('guest')->name('password.update');
 
 
 /*
@@ -135,10 +223,6 @@ Route::middleware(['auth', 'active'])->group(function () {
     |--------------------------------------------------------------------------
     | PRODUK
     |--------------------------------------------------------------------------
-    | Admin  : melihat
-    | Manager: melihat dan mengelola
-    | Staff  : melihat
-    |--------------------------------------------------------------------------
     */
 
     Route::middleware('role:admin,manager,staff')->group(function () {
@@ -181,10 +265,6 @@ Route::middleware(['auth', 'active'])->group(function () {
     |--------------------------------------------------------------------------
     | SUPPLIER
     |--------------------------------------------------------------------------
-    | Admin  : mengelola
-    | Manager: melihat
-    | Staff  : tidak boleh mengakses
-    |--------------------------------------------------------------------------
     */
 
     Route::middleware('role:admin,manager')->group(function () {
@@ -221,10 +301,6 @@ Route::middleware(['auth', 'active'])->group(function () {
     |--------------------------------------------------------------------------
     | BARANG MASUK
     |--------------------------------------------------------------------------
-    | Semua role: melihat
-    | Manager dan Staff: membuat
-    | Staff: mengonfirmasi
-    |--------------------------------------------------------------------------
     */
 
     Route::middleware('role:admin,manager,staff')->group(function () {
@@ -252,10 +328,6 @@ Route::middleware(['auth', 'active'])->group(function () {
     /*
     |--------------------------------------------------------------------------
     | BARANG KELUAR
-    |--------------------------------------------------------------------------
-    | Semua role: melihat
-    | Manager dan Staff: membuat
-    | Staff: mengonfirmasi
     |--------------------------------------------------------------------------
     */
 
@@ -285,9 +357,6 @@ Route::middleware(['auth', 'active'])->group(function () {
     |--------------------------------------------------------------------------
     | STOCK OPNAME
     |--------------------------------------------------------------------------
-    | Semua role: melihat
-    | Manager dan Staff: membuat pemeriksaan
-    |--------------------------------------------------------------------------
     */
 
     Route::middleware('role:admin,manager,staff')->group(function () {
@@ -308,8 +377,6 @@ Route::middleware(['auth', 'active'])->group(function () {
     /*
     |--------------------------------------------------------------------------
     | LAPORAN
-    |--------------------------------------------------------------------------
-    | Semua role: melihat dan ekspor
     |--------------------------------------------------------------------------
     */
 

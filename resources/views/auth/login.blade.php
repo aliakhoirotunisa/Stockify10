@@ -261,16 +261,25 @@
                     >
                 </div>
 
-                <div class="form-group">
-                    <label for="password">Password</label>
-                    <input
-                        type="password"
-                        id="password"
-                        name="password"
-                        placeholder="Masukkan password"
-                        required
-                    >
-                </div>
+                <<div class="form-group">
+    <label for="password">Password</label>
+    <input
+        type="password"
+        id="password"
+        name="password"
+        placeholder="Masukkan password"
+        required
+    >
+
+    <div style="text-align: right; margin-top: 9px;">
+        <a
+            href="{{ route('password.request') }}"
+            style="color: #19758C; text-decoration: none; font-size: 12px; font-weight: bold;"
+        >
+            Lupa Password?
+        </a>
+    </div>
+</div>
 
                 <button type="submit" class="login-button">
                     Masuk ke Stockify
