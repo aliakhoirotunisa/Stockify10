@@ -4,7 +4,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard - Stockify</title>
+    <meta name="theme-color" content="#102A43">
+    <title>Dashboard | Stockify</title>
 
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
@@ -23,19 +24,28 @@
         body {
             background: #F3F7FA;
             color: #19364D;
+            overflow-x: hidden;
+        }
+
+        /* MENU MOBILE */
+        .mobile-menu-toggle,
+        .sidebar-backdrop {
+            display: none;
         }
 
         /* SIDEBAR */
         .sidebar {
             width: 260px;
             height: 100vh;
+            height: 100dvh;
             position: fixed;
             top: 0;
             left: 0;
             background: linear-gradient(180deg, #102A43, #123B55);
             padding: 28px 18px;
             overflow-y: auto;
-            z-index: 100;
+            z-index: 200;
+            transition: transform .3s ease;
         }
 
         .logo {
@@ -82,6 +92,7 @@
 
         .menu-icon {
             width: 23px;
+            flex-shrink: 0;
             text-align: center;
             font-size: 17px;
         }
@@ -116,11 +127,12 @@
             background: #19758C;
         }
 
-        /* KONTEN */
+        /* KONTEN UTAMA */
         .main {
             margin-left: 260px;
             padding: 32px;
             min-height: 100vh;
+            min-width: 0;
         }
 
         .topbar {
@@ -149,11 +161,17 @@
             font-weight: 700;
             border: 1px solid #E5EEF3;
             box-shadow: 0 4px 15px rgba(16,42,67,.04);
+            min-width: 0;
+        }
+
+        .profile span {
+            overflow-wrap: anywhere;
         }
 
         .profile-icon {
             width: 35px;
             height: 35px;
+            flex-shrink: 0;
             display: grid;
             place-items: center;
             border-radius: 50%;
@@ -162,7 +180,7 @@
             font-weight: 800;
         }
 
-        /* WELCOME */
+        /* SAMBUTAN */
         .welcome {
             position: relative;
             overflow: hidden;
@@ -183,6 +201,7 @@
             border-radius: 50%;
             right: -65px;
             top: -100px;
+            pointer-events: none;
         }
 
         .welcome-label {
@@ -229,6 +248,7 @@
             border-radius: 16px;
             box-shadow: 0 5px 20px rgba(16,42,67,.035);
             transition: .25s;
+            min-width: 0;
         }
 
         .stat-card:hover {
@@ -258,6 +278,7 @@
             color: #164E63;
             font-size: 28px;
             font-weight: 800;
+            overflow-wrap: anywhere;
         }
 
         /* PANEL DASHBOARD */
@@ -309,6 +330,7 @@
             padding: 18px;
             border-radius: 14px;
             transition: .25s;
+            min-width: 0;
         }
 
         .feature-card:hover {
@@ -351,13 +373,6 @@
         }
 
         /* GRAFIK */
-        .chart-description {
-            color: #8195A5;
-            font-size: 12px;
-            margin-bottom: 20px;
-            line-height: 1.7;
-        }
-
         .chart-container {
             position: relative;
             width: 100%;
@@ -386,63 +401,118 @@
             line-height: 1.9;
         }
 
-        /* RESPONSIVE */
-        @media(max-width: 1200px) {
+        /* TABLET */
+        @media (max-width: 1200px) {
             .stats {
-                grid-template-columns: repeat(2, 1fr);
+                grid-template-columns: repeat(2, minmax(0, 1fr));
             }
 
             .dashboard-grid {
-                grid-template-columns: 1fr;
+                grid-template-columns: minmax(0, 1fr);
             }
         }
 
-        @media(max-width: 750px) {
+        /* MOBILE */
+        @media (max-width: 750px) {
+            .mobile-menu-toggle {
+                display: flex;
+                position: fixed;
+                top: 14px;
+                left: 14px;
+                z-index: 300;
+                width: 46px;
+                height: 46px;
+                align-items: center;
+                justify-content: center;
+                border: none;
+                border-radius: 12px;
+                background: #102A43;
+                color: white;
+                font-size: 23px;
+                cursor: pointer;
+                box-shadow: 0 4px 12px rgba(16,42,67,.2);
+            }
+
             .sidebar {
-                position: relative;
-                width: 100%;
-                height: auto;
-                padding: 22px 15px;
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: min(280px, 85vw);
+                height: 100vh;
+                height: 100dvh;
+                padding: 25px 16px;
+                transform: translateX(-105%);
+                transition: transform .3s ease;
+                z-index: 200;
             }
 
-            .logo {
-                margin-bottom: 8px;
+            .sidebar.open {
+                transform: translateX(0);
             }
 
-            .logo-description {
-                margin-bottom: 20px;
+            .sidebar-backdrop {
+                display: block;
+                position: fixed;
+                inset: 0;
+                background: rgba(10,30,45,.5);
+                z-index: 150;
+                opacity: 0;
+                visibility: hidden;
+                transition: .3s;
+            }
+
+            .sidebar-backdrop.show {
+                opacity: 1;
+                visibility: visible;
             }
 
             .menu {
-                display: grid;
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-                gap: 5px;
+                display: flex;
+                flex-direction: column;
+                gap: 0;
             }
 
             .menu-title {
-                grid-column: 1 / -1;
+                margin: 20px 12px 10px;
+            }
+
+            .menu a {
+                width: 100%;
+                padding: 13px 14px;
             }
 
             .logout {
-                margin-top: 15px;
+                margin-top: 20px;
             }
 
             .main {
                 margin-left: 0;
-                padding: 20px 15px;
+                width: 100%;
+                padding: 78px 15px 25px;
             }
 
             .topbar {
-                align-items: flex-start;
                 flex-direction: column;
+                align-items: flex-start;
+                gap: 12px;
+                margin-bottom: 20px;
+            }
+
+            .topbar h2 {
+                font-size: 22px;
             }
 
             .welcome {
-                padding: 25px 20px;
+                padding: 24px 18px;
+                border-radius: 15px;
             }
 
             .welcome h2 {
                 font-size: 22px;
+            }
+
+            .welcome p {
+                font-size: 12px;
             }
 
             .stats {
@@ -451,24 +521,42 @@
             }
 
             .stat-card {
-                padding: 16px;
+                padding: 15px;
             }
 
             .stat-card h2 {
-                font-size: 24px;
+                font-size: 23px;
+            }
+
+            .dashboard-grid {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            .feature-panel,
+            .chart-panel {
+                padding: 17px;
             }
 
             .feature-grid {
                 grid-template-columns: 1fr;
             }
 
-            .feature-panel,
-            .chart-panel {
-                padding: 18px;
-            }
-
             .chart-container {
                 height: 250px;
+            }
+
+            .information {
+                padding: 18px;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .welcome h2 {
+                font-size: 20px;
             }
         }
     </style>
@@ -476,8 +564,27 @@
 
 <body>
 
+    @php
+        $role = auth()->user()->role;
+        $isAdmin = $role === 'admin';
+        $isManager = $role === 'manager';
+        $isStaff = $role === 'staff';
+    @endphp
+
+    <!-- TOMBOL MENU MOBILE -->
+    <button
+        class="mobile-menu-toggle"
+        id="mobileMenuToggle"
+        type="button"
+        aria-label="Buka menu"
+        aria-expanded="false">
+        ☰
+    </button>
+
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
     <!-- SIDEBAR -->
-    <aside class="sidebar">
+    <aside class="sidebar" id="sidebar">
 
         <div class="logo">Stockify<span>.</span></div>
         <p class="logo-description">Sistem Informasi Persediaan</p>
@@ -496,7 +603,7 @@
                 Data Produk
             </a>
 
-            @if(in_array(auth()->user()->role, ['admin', 'manager']))
+            @if($isAdmin || $isManager)
                 <a href="{{ route('suppliers.index') }}">
                     <span class="menu-icon">🏢</span>
                     Data Supplier
@@ -525,8 +632,7 @@
                 Laporan Persediaan
             </a>
 
-            @if(in_array(auth()->user()->role, ['admin', 'manager']))
-
+            @if($isAdmin)
                 <p class="menu-title">MANAJEMEN</p>
 
                 <a href="{{ route('categories.index') }}">
@@ -539,10 +645,6 @@
                     Manajemen Atribut
                 </a>
 
-            @endif
-
-            @if(auth()->user()->role === 'admin')
-
                 <a href="{{ route('users.index') }}">
                     <span class="menu-icon">👥</span>
                     Manajemen Pengguna
@@ -552,7 +654,6 @@
                     <span class="menu-icon">📋</span>
                     Audit Log
                 </a>
-
             @endif
 
         </nav>
@@ -586,12 +687,22 @@
 
             <span class="welcome-label">SISTEM INFORMASI PERSEDIAAN</span>
 
-            <h2>Selamat Datang di Stockify!</h2>
+            <h2>
+                Selamat Datang,
+                {{ Auth::user()->name ?? 'Pengguna Stockify' }}!
+            </h2>
 
             <p>
-                Kelola, pantau, dan kontrol seluruh aktivitas persediaan
-                barang melalui satu sistem yang terintegrasi.
-                Semua informasi penting tersedia dalam satu dashboard.
+                @if($isAdmin)
+                    Anda masuk sebagai Admin. Kelola data master, pengguna,
+                    persediaan, transaksi, dan laporan Stockify melalui dashboard ini.
+                @elseif($isManager)
+                    Anda masuk sebagai Manajer Gudang. Pantau produk, supplier,
+                    transaksi, stok, dan laporan persediaan gudang.
+                @else
+                    Anda masuk sebagai Staff Gudang. Catat transaksi barang,
+                    lakukan konfirmasi, dan pantau persediaan gudang.
+                @endif
             </p>
 
         </section>
@@ -632,86 +743,111 @@
 
                 <div class="section-heading">
                     <h3>Fitur Stockify</h3>
-                    <p>Pilih menu untuk mengelola informasi persediaan barang.</p>
+                    <p>
+                        Pilih menu sesuai dengan hak akses akun Anda.
+                    </p>
                 </div>
 
                 <div class="feature-grid">
 
+                    <!-- PRODUK -->
                     <a href="{{ route('products.index') }}" class="feature-card">
                         <div class="feature-icon">📦</div>
                         <h3>Data Produk</h3>
-                        <p>Lihat informasi produk dan pantau jumlah persediaan barang.</p>
+                        <p>
+                            Lihat informasi produk dan pantau jumlah persediaan barang.
+                        </p>
                         <span class="feature-arrow">Buka fitur →</span>
                     </a>
 
+                    <!-- BARANG MASUK -->
                     <a href="{{ route('incomings.index') }}" class="feature-card">
                         <div class="feature-icon">📥</div>
                         <h3>Barang Masuk</h3>
-                        <p>Catat dan pantau transaksi barang yang masuk ke gudang.</p>
+                        <p>
+                            Catat dan pantau transaksi barang yang masuk ke gudang.
+                        </p>
                         <span class="feature-arrow">Buka fitur →</span>
                     </a>
 
+                    <!-- BARANG KELUAR -->
                     <a href="{{ route('outgoings.index') }}" class="feature-card">
                         <div class="feature-icon">📤</div>
                         <h3>Barang Keluar</h3>
-                        <p>Kelola pencatatan barang yang dikeluarkan dari gudang.</p>
+                        <p>
+                            Catat dan pantau transaksi barang yang keluar dari gudang.
+                        </p>
                         <span class="feature-arrow">Buka fitur →</span>
                     </a>
 
-                    @if(in_array(auth()->user()->role, ['admin', 'manager']))
+                    <!-- SUPPLIER: ADMIN DAN MANAGER -->
+                    @if($isAdmin || $isManager)
                         <a href="{{ route('suppliers.index') }}" class="feature-card">
                             <div class="feature-icon">🏢</div>
                             <h3>Data Supplier</h3>
-                            <p>Lihat informasi pemasok barang perusahaan.</p>
+                            <p>
+                                Lihat informasi pemasok barang perusahaan.
+                            </p>
                             <span class="feature-arrow">Buka fitur →</span>
                         </a>
                     @endif
 
+                    <!-- STOCK OPNAME -->
                     <a href="{{ route('stock-opnames.index') }}" class="feature-card">
                         <div class="feature-icon">📊</div>
                         <h3>Stock Opname</h3>
-                        <p>Bandingkan jumlah stok sistem dengan stok aktual.</p>
+                        <p>
+                            Bandingkan jumlah stok sistem dengan stok aktual.
+                        </p>
                         <span class="feature-arrow">Buka fitur →</span>
                     </a>
 
+                    <!-- LAPORAN -->
                     <a href="{{ route('reports.index') }}" class="feature-card">
                         <div class="feature-icon">📑</div>
                         <h3>Laporan Persediaan</h3>
-                        <p>Lihat ringkasan persediaan dan riwayat transaksi barang.</p>
+                        <p>
+                            Lihat ringkasan persediaan dan riwayat transaksi barang.
+                        </p>
                         <span class="feature-arrow">Buka fitur →</span>
                     </a>
 
-                    @if(in_array(auth()->user()->role, ['admin', 'manager']))
+                    <!-- KHUSUS ADMIN -->
+                    @if($isAdmin)
 
                         <a href="{{ route('categories.index') }}" class="feature-card">
                             <div class="feature-icon">🗂️</div>
                             <h3>Manajemen Kategori</h3>
-                            <p>Lihat kelompok atau jenis kategori barang.</p>
+                            <p>
+                                Kelola kelompok atau jenis kategori barang.
+                            </p>
                             <span class="feature-arrow">Buka fitur →</span>
                         </a>
 
                         <a href="{{ route('attributes.index') }}" class="feature-card">
                             <div class="feature-icon">🏷️</div>
                             <h3>Manajemen Atribut</h3>
-                            <p>Lihat spesifikasi seperti ukuran, warna, dan berat produk.</p>
+                            <p>
+                                Kelola spesifikasi seperti ukuran, warna, dan berat produk.
+                            </p>
                             <span class="feature-arrow">Buka fitur →</span>
                         </a>
-
-                    @endif
-
-                    @if(auth()->user()->role === 'admin')
 
                         <a href="{{ route('users.index') }}" class="feature-card">
                             <div class="feature-icon">👥</div>
                             <h3>Manajemen Pengguna</h3>
-                            <p>Kelola akun pengguna dan hak akses sistem.</p>
+                            <p>
+                                Kelola akun pengguna dan hak akses sistem.
+                            </p>
                             <span class="feature-arrow">Buka fitur →</span>
                         </a>
 
                         <a href="{{ route('audit-logs.index') }}" class="feature-card">
                             <div class="feature-icon">📋</div>
                             <h3>Audit Log</h3>
-                            <p>Pantau riwayat aktivitas dan perubahan data sistem.</p>
+                            <p>
+                                Pantau riwayat aktivitas dan perubahan data sistem.
+                            </p>
                             <span class="feature-arrow">Buka fitur →</span>
                         </a>
 
@@ -726,7 +862,10 @@
 
                 <div class="section-heading">
                     <h3>Diagram Persediaan</h3>
-                    <p>Perbandingan jumlah barang masuk dan barang keluar berdasarkan transaksi tahun ini.</p>
+                    <p>
+                        Perbandingan jumlah barang masuk dan barang keluar
+                        berdasarkan transaksi yang telah dikonfirmasi tahun ini.
+                    </p>
                 </div>
 
                 <div class="chart-container">
@@ -737,17 +876,17 @@
 
         </section>
 
-        <!-- TENTANG STOCKIFY -->
+        <!-- INFORMASI STOCKIFY -->
         <section class="information">
 
             <h3>Tentang Stockify</h3>
 
             <p>
-                Stockify merupakan aplikasi manajemen inventaris yang
-                membantu pengelolaan data produk, kategori, atribut,
-                supplier, barang masuk, barang keluar, dan pemeriksaan stok.
-                Sistem ini dirancang agar pencatatan persediaan menjadi
-                lebih terstruktur, efisien, dan mudah dipantau.
+                Stockify merupakan aplikasi manajemen inventaris yang membantu
+                pengelolaan data produk, kategori, atribut, supplier, barang masuk,
+                barang keluar, dan pemeriksaan stok. Sistem ini dirancang agar
+                pencatatan persediaan menjadi lebih terstruktur, efisien,
+                dan mudah dipantau.
             </p>
 
         </section>
@@ -756,82 +895,123 @@
 
     <!-- GRAFIK -->
     <script>
-
         const chartElement = document.getElementById('stockChart');
 
-        const months = @json($months);
-        const incomingData = @json($incomingData);
-        const outgoingData = @json($outgoingData);
+        const months = @json($months ?? []);
+        const incomingData = @json($incomingData ?? []);
+        const outgoingData = @json($outgoingData ?? []);
 
-        new Chart(chartElement, {
-            type: 'bar',
+        if (chartElement && typeof Chart !== 'undefined') {
+            new Chart(chartElement, {
+                type: 'bar',
 
-            data: {
-                labels: months,
-
-                datasets: [
-                    {
-                        label: 'Barang Masuk',
-                        data: incomingData,
-                        backgroundColor: '#19758C',
-                        borderRadius: 7,
-                        barPercentage: 0.65
-                    },
-                    {
-                        label: 'Barang Keluar',
-                        data: outgoingData,
-                        backgroundColor: '#A8C9D4',
-                        borderRadius: 7,
-                        barPercentage: 0.65
-                    }
-                ]
-            },
-
-            options: {
-                responsive: true,
-                maintainAspectRatio: false,
-
-                plugins: {
-                    legend: {
-                        position: 'bottom',
-                        labels: {
-                            usePointStyle: true,
-                            padding: 18,
-                            font: {
-                                family: 'Inter',
-                                size: 11
-                            }
+                data: {
+                    labels: months,
+                    datasets: [
+                        {
+                            label: 'Barang Masuk',
+                            data: incomingData,
+                            backgroundColor: '#19758C',
+                            borderRadius: 7,
+                            barPercentage: 0.65
+                        },
+                        {
+                            label: 'Barang Keluar',
+                            data: outgoingData,
+                            backgroundColor: '#A8C9D4',
+                            borderRadius: 7,
+                            barPercentage: 0.65
                         }
-                    }
+                    ]
                 },
 
-                scales: {
-                    x: {
-                        grid: {
-                            display: false
-                        },
-                        ticks: {
-                            font: {
-                                family: 'Inter',
-                                size: 10
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                usePointStyle: true,
+                                padding: 18,
+                                font: {
+                                    family: 'Inter',
+                                    size: 11
+                                }
                             }
                         }
                     },
 
-                    y: {
-                        beginAtZero: true,
-                        ticks: {
-                            precision: 0,
-                            font: {
-                                family: 'Inter',
-                                size: 10
+                    scales: {
+                        x: {
+                            grid: {
+                                display: false
+                            },
+                            ticks: {
+                                font: {
+                                    family: 'Inter',
+                                    size: 10
+                                }
+                            }
+                        },
+
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                precision: 0,
+                                font: {
+                                    family: 'Inter',
+                                    size: 10
+                                }
                             }
                         }
                     }
                 }
-            }
+            });
+        }
+    </script>
+
+    <!-- NAVIGASI MOBILE -->
+    <script>
+        const menuButton = document.getElementById('mobileMenuToggle');
+        const sidebar = document.getElementById('sidebar');
+        const backdrop = document.getElementById('sidebarBackdrop');
+
+        function closeMenu() {
+            sidebar.classList.remove('open');
+            backdrop.classList.remove('show');
+
+            menuButton.setAttribute('aria-expanded', 'false');
+            menuButton.setAttribute('aria-label', 'Buka menu');
+            menuButton.textContent = '☰';
+        }
+
+        menuButton.addEventListener('click', function () {
+            const isOpen = sidebar.classList.toggle('open');
+
+            backdrop.classList.toggle('show', isOpen);
+
+            menuButton.setAttribute('aria-expanded', isOpen);
+            menuButton.setAttribute(
+                'aria-label',
+                isOpen ? 'Tutup menu' : 'Buka menu'
+            );
+
+            menuButton.textContent = isOpen ? '✕' : '☰';
         });
 
+        backdrop.addEventListener('click', closeMenu);
+
+        document.querySelectorAll('.sidebar .menu a').forEach(link => {
+            link.addEventListener('click', closeMenu);
+        });
+
+        window.addEventListener('resize', function () {
+            if (window.innerWidth > 750) {
+                closeMenu();
+            }
+        });
     </script>
 
 </body>

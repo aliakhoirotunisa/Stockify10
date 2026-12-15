@@ -1,9 +1,10 @@
+
 <!DOCTYPE html>
 <html lang="id">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#102a43">
     <title>Data Produk | Stockify</title>
 
     <style>
@@ -17,11 +18,21 @@
         body {
             background: #f3f7fb;
             color: #183b56;
+            overflow-x: hidden;
+        }
+
+        .mobile-menu-toggle {
+            display: none;
+        }
+
+        .sidebar-backdrop {
+            display: none;
         }
 
         .sidebar {
             width: 250px;
             height: 100vh;
+            height: 100dvh;
             position: fixed;
             top: 0;
             left: 0;
@@ -29,6 +40,8 @@
             padding: 30px 18px;
             color: white;
             overflow-y: auto;
+            z-index: 200;
+            transition: transform .3s ease;
         }
 
         .brand {
@@ -79,6 +92,8 @@
         .main {
             margin-left: 250px;
             padding: 32px;
+            min-height: 100vh;
+            min-width: 0;
         }
 
         .topbar {
@@ -111,11 +126,12 @@
         .subtitle {
             color: #8294a5;
             font-size: 14px;
+            line-height: 1.6;
         }
 
         .stats {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
+            grid-template-columns: repeat(3, minmax(0, 1fr));
             gap: 18px;
             margin: 25px 0;
         }
@@ -126,6 +142,7 @@
             border-radius: 16px;
             box-shadow: 0 5px 20px rgba(16,42,67,.045);
             border: 1px solid #edf2f7;
+            min-width: 0;
         }
 
         .stat-icon {
@@ -148,6 +165,7 @@
         .stat-card h2 {
             color: #102a43;
             font-size: 25px;
+            overflow-wrap: anywhere;
         }
 
         .card {
@@ -157,6 +175,7 @@
             margin-bottom: 24px;
             box-shadow: 0 5px 22px rgba(16,42,67,.045);
             border: 1px solid #edf2f7;
+            min-width: 0;
         }
 
         .card-heading {
@@ -172,11 +191,12 @@
         .card-heading p {
             font-size: 13px;
             color: #8294a5;
+            line-height: 1.6;
         }
 
         .form-grid {
             display: grid;
-            grid-template-columns: repeat(2, 1fr);
+            grid-template-columns: repeat(2, minmax(0, 1fr));
             gap: 19px;
         }
 
@@ -188,8 +208,10 @@
             color: #34536c;
         }
 
-        input, select {
+        input,
+        select {
             width: 100%;
+            min-width: 0;
             padding: 13px 14px;
             border: 1px solid #dce6ed;
             border-radius: 10px;
@@ -200,7 +222,8 @@
             color: #183b56;
         }
 
-        input:focus, select:focus {
+        input:focus,
+        select:focus {
             border-color: #19758c;
             box-shadow: 0 0 0 3px rgba(25,117,140,.10);
             background: white;
@@ -233,6 +256,7 @@
             align-items: center;
             gap: 10px;
             flex-wrap: wrap;
+            min-width: 0;
         }
 
         .import-form {
@@ -240,10 +264,12 @@
             align-items: center;
             gap: 8px;
             flex-wrap: wrap;
+            min-width: 0;
         }
 
         .import-form input[type="file"] {
             width: 220px;
+            max-width: 100%;
             padding: 8px;
             background: #f8fbfd;
             font-size: 12px;
@@ -292,6 +318,11 @@
             font-size: 13px;
         }
 
+        .error ul {
+            padding-left: 20px;
+            margin-top: 8px;
+        }
+
         .table-header {
             display: flex;
             justify-content: space-between;
@@ -305,7 +336,11 @@
         }
 
         .table-wrap {
+            width: 100%;
+            max-width: 100%;
             overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            border-radius: 10px;
         }
 
         table {
@@ -321,6 +356,7 @@
             font-weight: 700;
             text-align: left;
             padding: 15px 13px;
+            white-space: nowrap;
         }
 
         td {
@@ -328,6 +364,7 @@
             border-bottom: 1px solid #edf2f5;
             font-size: 13px;
             color: #435e72;
+            white-space: nowrap;
         }
 
         tbody tr:hover {
@@ -388,75 +425,190 @@
             text-align: center;
             padding: 35px;
             color: #91a2b1;
+            white-space: normal;
         }
 
-        @media (max-width: 900px) {
-            .sidebar {
-                width: 200px;
-            }
-
+        @media (max-width: 1100px) {
             .main {
-                margin-left: 200px;
-                padding: 22px;
+                padding: 25px;
             }
 
             .stats {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        @media (max-width: 650px) {
-            .sidebar {
-                position: relative;
-                width: 100%;
-                height: auto;
-            }
-
-            .sidebar a {
-                display: inline-flex;
-                margin: 3px;
-                padding: 10px;
-            }
-
-            .brand-caption,
-            .menu-title {
-                display: none;
-            }
-
-            .main {
-                margin-left: 0;
-                padding: 18px;
-            }
-
-            .form-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .topbar {
-                align-items: flex-start;
-                flex-direction: column;
-            }
-
-            h1 {
-                font-size: 24px;
-            }
-
-            .card {
-                padding: 19px;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
             }
 
             .table-header {
                 align-items: flex-start;
                 flex-direction: column;
             }
+        }
 
-            .action-buttons,
+        @media (max-width: 650px) {
+            .mobile-menu-toggle {
+                display: flex;
+                position: fixed;
+                top: 14px;
+                left: 14px;
+                z-index: 300;
+                width: 46px;
+                height: 46px;
+                align-items: center;
+                justify-content: center;
+                border: none;
+                border-radius: 12px;
+                background: #102a43;
+                color: white;
+                font-size: 23px;
+                cursor: pointer;
+                box-shadow: 0 4px 12px rgba(16,42,67,.2);
+            }
+
+            .sidebar {
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: min(280px, 85vw);
+                height: 100vh;
+                height: 100dvh;
+                padding: 25px 16px;
+                transform: translateX(-105%);
+                transition: transform .3s ease;
+                z-index: 200;
+            }
+
+            .sidebar.open {
+                transform: translateX(0);
+            }
+
+            .sidebar-backdrop {
+                display: block;
+                position: fixed;
+                inset: 0;
+                background: rgba(10,30,45,.5);
+                z-index: 150;
+                opacity: 0;
+                visibility: hidden;
+                transition: .3s;
+            }
+
+            .sidebar-backdrop.show {
+                opacity: 1;
+                visibility: visible;
+            }
+
+            .brand-caption {
+                margin-bottom: 25px;
+            }
+
+            .menu-title {
+                display: block;
+            }
+
+            .sidebar a {
+                display: flex;
+                width: 100%;
+                margin: 0 0 7px;
+                padding: 13px 14px;
+            }
+
+            .main {
+                width: 100%;
+                margin-left: 0;
+                padding: 78px 15px 25px;
+            }
+
+            .topbar {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 12px;
+                margin-bottom: 22px;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+
+            .profile {
+                font-size: 12px;
+            }
+
+            .stats {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 10px;
+                margin: 20px 0;
+            }
+
+            .stat-card {
+                padding: 15px;
+            }
+
+            .stat-card h2 {
+                font-size: 23px;
+            }
+
+            .stat-card p {
+                font-size: 11px;
+            }
+
+            .card {
+                padding: 18px 15px;
+                border-radius: 14px;
+            }
+
+            .form-grid {
+                grid-template-columns: minmax(0, 1fr);
+                gap: 15px;
+            }
+
+            .save-btn {
+                width: 100%;
+            }
+
+            .table-header {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .action-buttons {
+                width: 100%;
+                flex-direction: column;
+                align-items: stretch;
+            }
+
             .import-form {
                 width: 100%;
+                flex-direction: column;
+                align-items: stretch;
             }
 
             .import-form input[type="file"] {
                 width: 100%;
+            }
+
+            .import-btn,
+            .export-btn {
+                width: 100%;
+                text-align: center;
+            }
+
+            .table-wrap {
+                margin-top: 5px;
+            }
+
+            table {
+                min-width: 1050px;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .stats {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            .main {
+                padding-left: 12px;
+                padding-right: 12px;
             }
         }
     </style>
@@ -464,21 +616,38 @@
 
 <body>
 
-    <aside class="sidebar">
+    <button
+        class="mobile-menu-toggle"
+        id="mobileMenuToggle"
+        type="button"
+        aria-label="Buka menu"
+        aria-expanded="false">
+        ☰
+    </button>
+
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <aside class="sidebar" id="sidebar">
+
         <div class="brand">Stockify<span>.</span></div>
         <div class="brand-caption">INVENTORY MANAGEMENT SYSTEM</div>
 
         <div class="menu-title">MENU UTAMA</div>
 
-        <a href="/dashboard">▦ Dashboard</a>
-        <a href="/products" class="active">▣ Data Produk</a>
-        <a href="/suppliers">♧ Data Supplier</a>
-        <a href="/incomings">⇄ Barang Masuk</a>
-        <a href="/outgoings">⇄ Barang Keluar</a>
-        <a href="/stock-opnames">▤ Stock Opname</a>
+        <a href="{{ url('/dashboard') }}">▦ Dashboard</a>
+        <a href="{{ url('/products') }}" class="active">▣ Data Produk</a>
+
+        @if(in_array(auth()->user()->role, ['admin', 'manager']))
+            <a href="{{ url('/suppliers') }}">♧ Data Supplier</a>
+        @endif
+
+        <a href="{{ url('/incomings') }}">⇄ Barang Masuk</a>
+        <a href="{{ url('/outgoings') }}">⇄ Barang Keluar</a>
+        <a href="{{ url('/stock-opnames') }}">▤ Stock Opname</a>
 
         <div class="menu-title">AKUN</div>
-        <a href="/dashboard">⚙ Kembali ke Dashboard</a>
+        <a href="{{ url('/dashboard') }}">⚙ Kembali ke Dashboard</a>
+
     </aside>
 
     <main class="main">
@@ -522,10 +691,8 @@
                 return $product->stock <= $product->minimum_stock;
             })->count();
 
-            // Hanya Manager yang boleh mengelola produk.
             $canManageProducts = auth()->user()->role === 'manager';
 
-            // Semua role boleh mengekspor data produk.
             $canExportProducts = in_array(
                 auth()->user()->role,
                 ['admin', 'manager', 'staff']
@@ -533,6 +700,7 @@
         @endphp
 
         <section class="stats">
+
             <div class="stat-card">
                 <div class="stat-icon">📦</div>
                 <p>Total Jenis Produk</p>
@@ -550,11 +718,12 @@
                 <p>Produk Stok Menipis</p>
                 <h2>{{ $lowStockCount }}</h2>
             </div>
+
         </section>
 
-        {{-- FORM TAMBAH PRODUK: KHUSUS MANAGER --}}
         @if ($canManageProducts)
             <section class="card">
+
                 <div class="card-heading">
                     <h2>＋ Tambah Produk Baru</h2>
                     <p>
@@ -562,15 +731,19 @@
                     </p>
                 </div>
 
-                <form action="/products" method="POST">
+                <form action="{{ url('/products') }}" method="POST">
                     @csrf
 
                     <div class="form-grid">
+
                         <div>
                             <label>Nama Produk</label>
-                            <input type="text" name="name"
+                            <input
+                                type="text"
+                                name="name"
                                 placeholder="Contoh: Kemeja Casual"
-                                value="{{ old('name') }}" required>
+                                value="{{ old('name') }}"
+                                required>
                         </div>
 
                         <div>
@@ -578,7 +751,8 @@
                             <select name="category_id" required>
                                 <option value="">-- Pilih Kategori --</option>
                                 @foreach ($categories as $category)
-                                    <option value="{{ $category->id }}"
+                                    <option
+                                        value="{{ $category->id }}"
                                         {{ old('category_id') == $category->id ? 'selected' : '' }}>
                                         {{ $category->name }}
                                     </option>
@@ -588,65 +762,90 @@
 
                         <div>
                             <label>Kode Produk (SKU)</label>
-                            <input type="text" name="sku"
+                            <input
+                                type="text"
+                                name="sku"
                                 placeholder="Contoh: KMS001"
-                                value="{{ old('sku') }}" required>
+                                value="{{ old('sku') }}"
+                                required>
                         </div>
 
                         <div>
                             <label>Ukuran</label>
-                            <input type="text" name="size"
+                            <input
+                                type="text"
+                                name="size"
                                 placeholder="Contoh: M, L, XL"
                                 value="{{ old('size') }}">
                         </div>
 
                         <div>
                             <label>Warna</label>
-                            <input type="text" name="color"
+                            <input
+                                type="text"
+                                name="color"
                                 placeholder="Contoh: Hitam"
                                 value="{{ old('color') }}">
                         </div>
 
                         <div>
                             <label>Berat</label>
-                            <input type="number" name="weight"
-                                min="0" step="any"
+                            <input
+                                type="number"
+                                name="weight"
+                                min="0"
+                                step="any"
                                 placeholder="Contoh: 0.5 (kg)"
                                 value="{{ old('weight') }}">
                         </div>
 
                         <div>
                             <label>Harga Produk (Rp)</label>
-                            <input type="number" name="price"
+                            <input
+                                type="number"
+                                name="price"
                                 placeholder="Contoh: 150000"
-                                min="0" value="{{ old('price') }}" required>
+                                min="0"
+                                value="{{ old('price') }}"
+                                required>
                         </div>
 
                         <div>
                             <label>Jumlah Stok</label>
-                            <input type="number" name="stock"
+                            <input
+                                type="number"
+                                name="stock"
                                 placeholder="Contoh: 25"
-                                min="0" value="{{ old('stock') }}" required>
+                                min="0"
+                                value="{{ old('stock') }}"
+                                required>
                         </div>
 
                         <div>
                             <label>Minimum Stok</label>
-                            <input type="number" name="minimum_stock"
+                            <input
+                                type="number"
+                                name="minimum_stock"
                                 placeholder="Contoh: 5"
-                                min="0" value="{{ old('minimum_stock', 5) }}" required>
+                                min="0"
+                                value="{{ old('minimum_stock', 5) }}"
+                                required>
                         </div>
+
                     </div>
 
                     <button type="submit" class="save-btn">
                         ＋ Simpan Produk
                     </button>
                 </form>
+
             </section>
         @endif
 
-        {{-- DAFTAR PRODUK: SEMUA ROLE --}}
         <section class="card">
+
             <div class="table-header">
+
                 <div class="card-heading">
                     <h2>Daftar Produk</h2>
                     <p>
@@ -656,36 +855,42 @@
 
                 <div class="action-buttons">
 
-                    {{-- IMPORT EXCEL: KHUSUS MANAGER --}}
                     @if ($canManageProducts)
-                        <form action="{{ route('products.import') }}"
-                              method="POST"
-                              enctype="multipart/form-data"
-                              class="import-form">
+                        <form
+                            action="{{ route('products.import') }}"
+                            method="POST"
+                            enctype="multipart/form-data"
+                            class="import-form">
+
                             @csrf
 
-                            <input type="file"
-                                   name="file"
-                                   accept=".xlsx,.xls,.csv"
-                                   required>
+                            <input
+                                type="file"
+                                name="file"
+                              accept=".xlsx,.xls"
+                                required>
 
                             <button type="submit" class="import-btn">
                                 ↑ Import Excel
                             </button>
+
                         </form>
                     @endif
 
-                    {{-- EXPORT EXCEL: SEMUA ROLE --}}
                     @if ($canExportProducts)
-                        <a href="{{ route('products.export') }}" class="export-btn">
+                        <a
+                            href="{{ route('products.export') }}"
+                            class="export-btn">
                             ↓ Export Excel
                         </a>
                     @endif
 
                 </div>
+
             </div>
 
             <div class="table-wrap">
+
                 <table>
                     <thead>
                         <tr>
@@ -706,7 +911,9 @@
                     </thead>
 
                     <tbody>
+
                         @forelse ($products as $index => $product)
+
                             @php
                                 $productAttributes = $product->attributes->keyBy('name');
 
@@ -752,31 +959,43 @@
 
                                 @if ($canManageProducts)
                                     <td>
-                                        <a href="{{ url('/products/' . $product->id . '/edit') }}"
-                                           class="edit-btn">
+
+                                        <a
+                                            href="{{ url('/products/' . $product->id . '/edit') }}"
+                                            class="edit-btn">
                                             Edit
                                         </a>
 
-                                        <form action="{{ url('/products/' . $product->id) }}"
-                                              method="POST"
-                                              style="display:inline;"
-                                              onsubmit="return confirm('Yakin ingin menghapus produk ini?')">
+                                        <form
+                                            action="{{ url('/products/' . $product->id) }}"
+                                            method="POST"
+                                            style="display:inline;"
+                                            onsubmit="return confirm('Yakin ingin menghapus produk ini?')">
+
                                             @csrf
                                             @method('DELETE')
 
                                             <button type="submit" class="delete-btn">
                                                 Hapus
                                             </button>
+
                                         </form>
+
                                     </td>
                                 @endif
+
                             </tr>
 
                         @empty
+
                             <tr>
-                                <td colspan="{{ $canManageProducts ? 10 : 9 }}" class="empty">
+                                <td
+                                    colspan="{{ $canManageProducts ? 10 : 9 }}"
+                                    class="empty">
+
                                     📦
                                     <br><br>
+
                                     Belum ada produk yang tersimpan.
                                     <br>
 
@@ -785,15 +1004,61 @@
                                     @else
                                         Belum ada data produk untuk ditampilkan.
                                     @endif
+
                                 </td>
                             </tr>
+
                         @endforelse
+
                     </tbody>
                 </table>
+
             </div>
+
         </section>
 
     </main>
+
+    <script>
+        const menuButton = document.getElementById('mobileMenuToggle');
+        const sidebar = document.getElementById('sidebar');
+        const backdrop = document.getElementById('sidebarBackdrop');
+
+        function closeMenu() {
+            sidebar.classList.remove('open');
+            backdrop.classList.remove('show');
+
+            menuButton.setAttribute('aria-expanded', 'false');
+            menuButton.setAttribute('aria-label', 'Buka menu');
+            menuButton.textContent = '☰';
+        }
+
+        menuButton.addEventListener('click', function () {
+            const isOpen = sidebar.classList.toggle('open');
+
+            backdrop.classList.toggle('show', isOpen);
+
+            menuButton.setAttribute('aria-expanded', isOpen);
+            menuButton.setAttribute(
+                'aria-label',
+                isOpen ? 'Tutup menu' : 'Buka menu'
+            );
+
+            menuButton.textContent = isOpen ? '✕' : '☰';
+        });
+
+        backdrop.addEventListener('click', closeMenu);
+
+        document.querySelectorAll('.sidebar a').forEach(link => {
+            link.addEventListener('click', closeMenu);
+        });
+
+        window.addEventListener('resize', function () {
+            if (window.innerWidth > 650) {
+                closeMenu();
+            }
+        });
+    </script>
 
 </body>
 </html>

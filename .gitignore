@@ -24,3 +24,5 @@ kode-attributes.txt
 app/Http/Controllers/*_backup.php
 app/Http/Controllers/Untitled-1.php
 routes/web_backup.php
+resources/views/dashboard/index_backup_responsive.blade.php
+resources/views/products/index_backup_responsive.blade.php

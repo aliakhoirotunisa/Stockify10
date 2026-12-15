@@ -37,7 +37,9 @@
             letter-spacing: -1px;
         }
 
-        .brand span { color: #42c4d8; }
+        .brand span {
+            color: #42c4d8;
+        }
 
         .brand-subtitle {
             font-size: 10px;
@@ -67,7 +69,8 @@
             transition: .2s;
         }
 
-        .menu a:hover, .menu a.active {
+        .menu a:hover,
+        .menu a.active {
             background: #19758c;
             color: white;
             transform: translateX(3px);
@@ -163,7 +166,9 @@
             border: 1px solid #edf2f7;
         }
 
-        .card-heading { margin-bottom: 22px; }
+        .card-heading {
+            margin-bottom: 22px;
+        }
 
         .card-heading h2 {
             font-size: 19px;
@@ -205,7 +210,9 @@
             color: #344e63;
         }
 
-        input, select, textarea {
+        input,
+        select,
+        textarea {
             width: 100%;
             padding: 13px 14px;
             border: 1px solid #dce6ee;
@@ -217,7 +224,9 @@
             transition: .2s;
         }
 
-        input:focus, select:focus, textarea:focus {
+        input:focus,
+        select:focus,
+        textarea:focus {
             border-color: #19758c;
             box-shadow: 0 0 0 3px rgba(25,117,140,.10);
             background: white;
@@ -228,7 +237,9 @@
             min-height: 100px;
         }
 
-        .full { grid-column: 1 / -1; }
+        .full {
+            grid-column: 1 / -1;
+        }
 
         .submit-btn {
             display: inline-flex;
@@ -269,7 +280,9 @@
             font-size: 13px;
         }
 
-        .table-wrap { overflow-x: auto; }
+        .table-wrap {
+            overflow-x: auto;
+        }
 
         table {
             width: 100%;
@@ -294,7 +307,9 @@
             vertical-align: middle;
         }
 
-        tbody tr:hover { background: #f9fcfd; }
+        tbody tr:hover {
+            background: #f9fcfd;
+        }
 
         .product-name {
             color: #183b56;
@@ -342,7 +357,9 @@
             margin-bottom: 5px;
         }
 
-        .confirm-btn:hover { background: #12586b; }
+        .confirm-btn:hover {
+            background: #12586b;
+        }
 
         .delete-btn {
             background: #dc3545;
@@ -355,7 +372,9 @@
             font-weight: 700;
         }
 
-        .delete-btn:hover { background: #b92535; }
+        .delete-btn:hover {
+            background: #b92535;
+        }
 
         .empty {
             text-align: center;
@@ -370,7 +389,9 @@
         }
 
         @media(max-width: 950px) {
-            .stats { grid-template-columns: 1fr 1fr; }
+            .stats {
+                grid-template-columns: 1fr 1fr;
+            }
         }
 
         @media(max-width: 700px) {
@@ -380,15 +401,23 @@
                 height: auto;
             }
 
-            .brand-subtitle { margin-bottom: 15px; }
+            .brand-subtitle {
+                margin-bottom: 15px;
+            }
 
             .main {
                 margin-left: 0;
                 padding: 20px;
             }
 
-            .stats, .form-grid { grid-template-columns: 1fr; }
-            .full { grid-column: auto; }
+            .stats,
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .full {
+                grid-column: auto;
+            }
 
             .topbar {
                 align-items: flex-start;
@@ -404,7 +433,8 @@
     <div class="brand">Stockify<span>.</span></div>
 
     <div class="brand-subtitle">
-        INVENTORY MANAGEMENT<br>SYSTEM
+        INVENTORY MANAGEMENT<br>
+        SYSTEM
     </div>
 
     <div class="menu">
@@ -440,10 +470,14 @@
         <div class="top-badge">✦ Sistem Persediaan Stockify</div>
     </div>
 
+    {{-- Notifikasi berhasil --}}
     @if(session('success'))
-        <div class="success">✓ {{ session('success') }}</div>
+        <div class="success">
+            ✓ {{ session('success') }}
+        </div>
     @endif
 
+    {{-- Notifikasi kesalahan --}}
     @if($errors->any())
         <div class="error">
             <strong>Periksa kembali:</strong>
@@ -455,12 +489,15 @@
         </div>
     @endif
 
+    {{-- Statistik barang keluar --}}
     <section class="stats">
 
         <div class="stat-card">
             <div class="stat-icon">📦</div>
             <div class="stat-title">Total Transaksi Keluar</div>
-            <div class="stat-value">{{ $outgoings->count() }}</div>
+            <div class="stat-value">
+                {{ $outgoings->count() }}
+            </div>
         </div>
 
         <div class="stat-card">
@@ -488,7 +525,9 @@
 
             <div class="card-heading">
                 <h2>＋ Tambah Barang Keluar</h2>
-                <p>Masukkan informasi barang yang akan dikeluarkan dari gudang.</p>
+                <p>
+                    Masukkan informasi barang yang akan dikeluarkan dari gudang.
+                </p>
             </div>
 
             <div class="info">
@@ -503,11 +542,15 @@
 
                     <div class="field">
                         <label>Nama Produk</label>
+
                         <select name="product_id" required>
                             <option value="">Pilih Produk</option>
+
                             @foreach($products as $product)
-                                <option value="{{ $product->id }}"
-                                    {{ old('product_id') == $product->id ? 'selected' : '' }}>
+                                <option
+                                    value="{{ $product->id }}"
+                                    {{ old('product_id') == $product->id ? 'selected' : '' }}
+                                >
                                     {{ $product->name }} — Stok: {{ $product->stock }}
                                 </option>
                             @endforeach
@@ -516,6 +559,7 @@
 
                     <div class="field">
                         <label>Jumlah Barang Keluar</label>
+
                         <input
                             type="number"
                             name="quantity"
@@ -528,6 +572,7 @@
 
                     <div class="field">
                         <label>Tanggal Barang Keluar</label>
+
                         <input
                             type="date"
                             name="outgoing_date"
@@ -538,6 +583,7 @@
 
                     <div class="field">
                         <label>Nama Penerima</label>
+
                         <input
                             type="text"
                             name="recipient"
@@ -548,6 +594,7 @@
 
                     <div class="field full">
                         <label>Keterangan</label>
+
                         <textarea
                             name="description"
                             placeholder="Tambahkan keterangan jika diperlukan..."
@@ -586,11 +633,14 @@
 
         <div class="card-heading">
             <h2>Riwayat Barang Keluar</h2>
-            <p>Daftar transaksi dan status konfirmasi pengeluaran barang.</p>
+            <p>
+                Daftar transaksi dan status konfirmasi pengeluaran barang.
+            </p>
         </div>
 
         <div class="table-wrap">
             <table>
+
                 <thead>
                     <tr>
                         <th>NO</th>
@@ -606,7 +656,9 @@
                 </thead>
 
                 <tbody>
+
                     @forelse($outgoings as $outgoing)
+
                         <tr>
                             <td>{{ $loop->iteration }}</td>
 
@@ -626,35 +678,62 @@
                                     : '-' }}
                             </td>
 
-                            <td>{{ $outgoing->recipient ?? '-' }}</td>
-                            <td>{{ $outgoing->description ?? '-' }}</td>
+                            <td>
+                                {{ $outgoing->recipient ?? '-' }}
+                            </td>
 
+                            <td>
+                                {{ $outgoing->description ?? '-' }}
+                            </td>
+
+                            {{-- Status transaksi --}}
                             <td>
                                 @if($outgoing->confirmation_status === 'confirmed')
-                                    <span class="status confirmed">✓ Terkonfirmasi</span>
+                                    <span class="status confirmed">
+                                        ✓ Terkonfirmasi
+                                    </span>
                                 @else
-                                    <span class="status pending">⏳ Menunggu</span>
+                                    <span class="status pending">
+                                        ⏳ Menunggu
+                                    </span>
                                 @endif
                             </td>
 
+                            {{-- Informasi petugas konfirmasi --}}
                             <td>
-                                @if($outgoing->confirmer)
-                                    {{ $outgoing->confirmer->name }}
-                                    <div class="muted">
-                                        {{ $outgoing->confirmed_at
-                                            ? $outgoing->confirmed_at->format('d-m-Y H:i')
-                                            : '' }}
-                                    </div>
+                                @if($outgoing->confirmation_status === 'confirmed')
+
+                                    @if($outgoing->confirmer)
+                                        {{ $outgoing->confirmer->name }}
+
+                                        <div class="muted">
+                                            {{ $outgoing->confirmed_at
+                                                ? $outgoing->confirmed_at->format('d-m-Y H:i')
+                                                : 'Waktu konfirmasi tidak tercatat' }}
+                                        </div>
+                                    @else
+                                        <span class="muted">
+                                            Petugas tidak tercatat (transaksi lama)
+                                        </span>
+                                    @endif
+
                                 @else
-                                    <span class="muted">Belum dikonfirmasi</span>
+
+                                    <span class="muted">
+                                        Belum dikonfirmasi
+                                    </span>
+
                                 @endif
                             </td>
 
+                            {{-- Tombol aksi --}}
                             <td>
 
                                 {{-- Konfirmasi hanya untuk Staff --}}
                                 @if(auth()->user()->role === 'staff')
+
                                     @if($outgoing->confirmation_status === 'pending')
+
                                         <form
                                             action="{{ route('outgoings.confirm', $outgoing->id) }}"
                                             method="POST"
@@ -666,13 +745,20 @@
                                                 ✓ Konfirmasi
                                             </button>
                                         </form>
+
                                     @else
-                                        <span class="muted">Sudah selesai</span>
+
+                                        <span class="muted">
+                                            Sudah selesai
+                                        </span>
+
                                     @endif
+
                                 @endif
 
                                 {{-- Hapus hanya untuk Manager --}}
-@if(auth()->user()->role === 'manager')
+                                @if(auth()->user()->role === 'manager')
+
                                     <form
                                         action="{{ route('outgoings.destroy', $outgoing->id) }}"
                                         method="POST"
@@ -685,17 +771,22 @@
                                             Hapus
                                         </button>
                                     </form>
+
                                 @endif
 
                             </td>
                         </tr>
+
                     @empty
+
                         <tr>
                             <td colspan="9" class="empty">
                                 Belum ada transaksi barang keluar.
                             </td>
                         </tr>
+
                     @endforelse
+
                 </tbody>
             </table>
         </div>

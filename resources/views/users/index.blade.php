@@ -5,85 +5,434 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Manajemen Pengguna | Stockify</title>
+
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 
     <style>
         * {
             box-sizing: border-box;
+            margin: 0;
+            padding: 0;
         }
 
         body {
-            background: #f3f7fa;
             font-family: Arial, sans-serif;
-            margin: 0;
+            background: #f3f7fa;
+            color: #243746;
         }
 
         .sidebar {
+            width: 250px;
+            height: 100vh;
+            position: fixed;
+            top: 0;
+            left: 0;
+            padding: 25px 18px;
             background: #102a43;
-            min-height: 100vh;
+            color: white;
+            overflow-y: auto;
         }
 
-        .main-content {
+        .brand {
+            font-size: 25px;
+            font-weight: bold;
+            margin: 5px 10px 35px;
+            letter-spacing: .5px;
+        }
+
+        .brand span {
+            color: #42b7cf;
+        }
+
+        .menu-title {
+            margin: 22px 10px 10px;
+            color: #9fb5c8;
+            font-size: 11px;
+            font-weight: bold;
+            letter-spacing: 1.2px;
+        }
+
+        .menu a {
+            display: block;
+            padding: 12px 14px;
+            margin: 5px 0;
+            border-radius: 9px;
+            color: #dce8f1;
+            text-decoration: none;
+            font-size: 14px;
+            transition: .2s;
+        }
+
+        .menu a:hover,
+        .menu a.active {
+            background: #19758c;
+            color: white;
+        }
+
+        .logout-form {
+            margin-top: 30px;
+        }
+
+        .logout-btn {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #66849b;
+            border-radius: 9px;
+            background: transparent;
+            color: white;
+            cursor: pointer;
+            text-align: left;
+            font-size: 14px;
+        }
+
+        .logout-btn:hover {
+            background: #164e63;
+        }
+
+        .main {
             margin-left: 250px;
-            padding: 35px;
+            padding: 30px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 28px;
+        }
+
+        .topbar h1 {
+            color: #102a43;
+            font-size: 27px;
+            margin-bottom: 7px;
+        }
+
+        .subtitle {
+            color: #718096;
+            font-size: 14px;
+        }
+
+        .admin-label {
+            background: #e0f2f7;
+            color: #126078;
+            padding: 10px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .alert {
+            padding: 14px 17px;
+            border-radius: 9px;
+            margin-bottom: 18px;
+            font-size: 14px;
+        }
+
+        .alert-success {
+            background: #e5f7ed;
+            color: #176b3a;
+            border: 1px solid #b8e6ca;
+        }
+
+        .alert-error {
+            background: #fff0f0;
+            color: #a52a2a;
+            border: 1px solid #f2c4c4;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 17px;
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 21px;
+            border-radius: 13px;
+            box-shadow: 0 3px 12px rgba(16, 42, 67, .05);
+            border: 1px solid #e7eef3;
+        }
+
+        .stat-card p {
+            color: #718096;
+            font-size: 13px;
+            margin-bottom: 12px;
+        }
+
+        .stat-card h2 {
+            font-size: 28px;
+            color: #102a43;
+        }
+
+        .stat-icon {
+            font-size: 22px;
+            margin-bottom: 12px;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: 320px minmax(0, 1fr);
+            gap: 20px;
+            align-items: start;
         }
 
         .panel {
             background: white;
-            border-radius: 16px;
-            padding: 24px;
-            box-shadow: 0 4px 18px rgba(16,42,67,.06);
+            padding: 23px;
+            border-radius: 13px;
+            box-shadow: 0 3px 12px rgba(16, 42, 67, .05);
+            border: 1px solid #e7eef3;
         }
 
-        .field {
+        .panel h3 {
+            font-size: 18px;
+            color: #102a43;
+            margin-bottom: 7px;
+        }
+
+        .panel-description {
+            color: #8493a1;
+            font-size: 13px;
+            margin-bottom: 22px;
+            line-height: 1.5;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: bold;
+            color: #40566b;
+            margin-bottom: 8px;
+        }
+
+        .form-group input,
+        .form-group select {
             width: 100%;
-            padding: 11px 13px;
-            border: 1px solid #d8e1e8;
-            border-radius: 9px;
-            margin-top: 7px;
+            padding: 11px 12px;
+            border: 1px solid #d8e2e9;
+            border-radius: 8px;
+            outline: none;
+            background: white;
+            color: #243746;
+            font-size: 13px;
         }
 
-        .btn {
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: #19758c;
+            box-shadow: 0 0 0 3px rgba(25, 117, 140, .1);
+        }
+
+        .btn-primary {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
             background: #19758c;
             color: white;
-            padding: 11px 18px;
-            border-radius: 9px;
-            border: none;
+            font-weight: bold;
             cursor: pointer;
+            transition: .2s;
         }
 
-        .btn:hover {
-            background: #145e72;
+        .btn-primary:hover {
+            background: #125d72;
         }
 
-        .status {
-            display: inline-block;
-            padding: 7px 12px;
-            border-radius: 20px;
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 620px;
+        }
+
+        th {
+            padding: 14px 12px;
+            text-align: left;
+            background: #f3f7fa;
+            color: #526779;
             font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: .4px;
+        }
+
+        td {
+            padding: 15px 12px;
+            border-bottom: 1px solid #edf1f4;
+            font-size: 13px;
+            color: #40566b;
+        }
+
+        tbody tr:hover {
+            background: #f9fbfc;
+        }
+
+        .user-name {
+            color: #102a43;
             font-weight: bold;
         }
 
+        .role-badge,
+        .status-badge {
+            display: inline-block;
+            padding: 6px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        .role-admin {
+            background: #e9e5ff;
+            color: #5942a8;
+        }
+
+        .role-manager {
+            background: #e0f2f7;
+            color: #126078;
+        }
+
+        .role-staff {
+            background: #fff2dc;
+            color: #94600c;
+        }
+
         .status-active {
-            background: #dcfce7;
-            color: #166534;
+            background: #e3f7eb;
+            color: #187343;
         }
 
         .status-inactive {
-            background: #fee2e2;
-            color: #991b1b;
+            background: #ffe9e9;
+            color: #a52a2a;
         }
 
-        @media(max-width: 800px) {
-            .sidebar {
-                position: static !important;
-                width: 100% !important;
-                min-height: auto;
+        .action-buttons {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .btn-edit,
+        .btn-delete {
+            display: inline-block;
+            padding: 7px 10px;
+            border-radius: 7px;
+            font-size: 12px;
+            text-decoration: none;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-edit {
+            background: #e0f2f7;
+            color: #126078;
+        }
+
+        .btn-edit:hover {
+            background: #c8e8ef;
+        }
+
+        .btn-delete {
+            background: #fff0f0;
+            color: #b52f2f;
+        }
+
+        .btn-delete:hover {
+            background: #ffdddd;
+        }
+
+        .delete-form {
+            display: inline;
+        }
+
+        .empty-state {
+            padding: 30px;
+            text-align: center;
+            color: #8493a1;
+        }
+
+        @media (max-width: 1100px) {
+            .content-grid {
+                grid-template-columns: 1fr;
             }
 
-            .main-content {
-                margin-left: 0;
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 800px) {
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
                 padding: 18px;
+            }
+
+            .brand {
+                margin-bottom: 18px;
+            }
+
+            .menu {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 4px;
+            }
+
+            .menu-title {
+                margin-top: 15px;
+            }
+
+            .logout-form {
+                margin-top: 15px;
+            }
+
+            .main {
+                margin-left: 0;
+                padding: 20px;
+            }
+        }
+
+        @media (max-width: 500px) {
+            .stats {
+                grid-template-columns: 1fr 1fr;
+                gap: 10px;
+            }
+
+            .stat-card {
+                padding: 15px;
+            }
+
+            .stat-card h2 {
+                font-size: 23px;
+            }
+
+            .topbar {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .topbar h1 {
+                font-size: 23px;
+            }
+
+            .panel {
+                padding: 17px;
+            }
+
+            .menu {
+                grid-template-columns: 1fr 1fr;
             }
         }
     </style>
@@ -91,190 +440,259 @@
 
 <body>
 
-<aside class="sidebar" style="width:250px; position:fixed; top:0; left:0; padding:28px 20px; color:white;">
-    <h2 style="font-size:25px; font-weight:bold;">Stockify</h2>
-    <p style="color:#a9c2d3; margin-top:5px;">Inventory Management</p>
+    <aside class="sidebar">
+        <div class="brand">Stock<span>ify</span></div>
 
-    <div style="margin-top:45px; display:grid; gap:12px;">
-        <a href="{{ route('dashboard') }}" style="color:white; text-decoration:none; padding:12px;">Dashboard</a>
-        <a href="{{ route('products.index') }}" style="color:white; text-decoration:none; padding:12px;">Data Produk</a>
-        <a href="{{ route('suppliers.index') }}" style="color:white; text-decoration:none; padding:12px;">Data Supplier</a>
-        <a href="{{ route('incomings.index') }}" style="color:white; text-decoration:none; padding:12px;">Barang Masuk</a>
-        <a href="{{ route('outgoings.index') }}" style="color:white; text-decoration:none; padding:12px;">Barang Keluar</a>
-        <a href="{{ route('stock-opnames.index') }}" style="color:white; text-decoration:none; padding:12px;">Stock Opname</a>
-        <a href="{{ route('reports.index') }}" style="color:white; text-decoration:none; padding:12px;">Laporan</a>
-        <a href="{{ route('users.index') }}" style="background:#19758c; color:white; text-decoration:none; padding:12px; border-radius:9px;">Manajemen Pengguna</a>
-    </div>
+        <nav class="menu">
+            <div class="menu-title" style="grid-column: 1 / -1;">MENU UTAMA</div>
 
-    <form action="{{ route('logout') }}" method="POST" style="margin-top:40px;">
-        @csrf
-        <button class="btn" type="submit">Keluar</button>
-    </form>
-</aside>
+            <a href="{{ route('dashboard') }}">▦ Dashboard</a>
+            <a href="{{ route('products.index') }}">▣ Data Produk</a>
+            <a href="{{ route('suppliers.index') }}">♧ Data Supplier</a>
+            <a href="{{ route('incomings.index') }}">↓ Barang Masuk</a>
+            <a href="{{ route('outgoings.index') }}">↑ Barang Keluar</a>
+            <a href="{{ route('stock-opnames.index') }}">▤ Stock Opname</a>
+            <a href="{{ route('reports.index') }}">▥ Laporan</a>
 
-<main class="main-content">
+            <div class="menu-title" style="grid-column: 1 / -1;">PENGELOLAAN</div>
 
-    <div style="margin-bottom:28px;">
-        <p style="color:#19758c; font-weight:bold;">PENGELOLAAN AKUN</p>
-        <h1 style="font-size:30px; font-weight:bold; color:#102a43;">Manajemen Pengguna</h1>
-        <p style="color:#64748b; margin-top:6px;">Kelola akun, status, dan hak akses pengguna Stockify.</p>
-    </div>
+            <a href="{{ route('users.index') }}" class="active">♙ Manajemen Pengguna</a>
+            <a href="{{ route('categories.index') }}">▧ Kategori</a>
+            <a href="{{ route('attributes.index') }}">⚙ Atribut</a>
+            <a href="{{ route('audit-logs.index') }}">◷ Audit Log</a>
+        </nav>
 
-    @if(session('success'))
-        <div style="background:#dcfce7; color:#166534; padding:13px; border-radius:9px; margin-bottom:18px;">
-            {{ session('success') }}
-        </div>
-    @endif
-
-    @if(session('error'))
-        <div style="background:#fee2e2; color:#991b1b; padding:13px; border-radius:9px; margin-bottom:18px;">
-            {{ session('error') }}
-        </div>
-    @endif
-
-    @if($errors->any())
-        <div style="background:#fee2e2; color:#991b1b; padding:13px; border-radius:9px; margin-bottom:18px;">
-            <ul>
-                @foreach($errors->all() as $error)
-                    <li>{{ $error }}</li>
-                @endforeach
-            </ul>
-        </div>
-    @endif
-
-    <section class="panel" style="margin-bottom:25px;">
-        <h2 style="font-size:20px; font-weight:bold; color:#102a43; margin-bottom:18px;">
-            Tambah Pengguna Baru
-        </h2>
-
-        <form action="{{ route('users.store') }}" method="POST">
+        <form action="{{ route('logout') }}" method="POST" class="logout-form">
             @csrf
+            <button type="submit" class="logout-btn">⇥ Keluar</button>
+        </form>
+    </aside>
 
-            <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:16px;">
+    <main class="main">
 
-                <div>
-                    <label>Nama Lengkap</label>
-                    <input class="field" type="text" name="name" value="{{ old('name') }}" required>
-                </div>
-
-                <div>
-                    <label>Email</label>
-                    <input class="field" type="email" name="email" value="{{ old('email') }}" required>
-                </div>
-
-                <div>
-                    <label>Password</label>
-                    <input class="field" type="password" name="password" minlength="8" required>
-                </div>
-
-                <div>
-                    <label>Role / Hak Akses</label>
-                    <select class="field" name="role" required>
-                        <option value="">Pilih Role</option>
-                        <option value="admin" {{ old('role') === 'admin' ? 'selected' : '' }}>Admin</option>
-                        <option value="manager" {{ old('role') === 'manager' ? 'selected' : '' }}>Manajer Gudang</option>
-                        <option value="staff" {{ old('role') === 'staff' ? 'selected' : '' }}>Staff Gudang</option>
-                    </select>
-                </div>
-
+        <header class="topbar">
+            <div>
+                <h1>Manajemen Pengguna</h1>
+                <p class="subtitle">
+                    Kelola akun dan hak akses pengguna Stockify.
+                </p>
             </div>
 
-            <button class="btn" type="submit" style="margin-top:20px;">
-                + Tambah Pengguna
-            </button>
-        </form>
-    </section>
+            <div class="admin-label">Administrator</div>
+        </header>
 
-    <section class="panel">
-        <h2 style="font-size:20px; font-weight:bold; color:#102a43; margin-bottom:18px;">
-            Daftar Pengguna
-        </h2>
+        @if(session('success'))
+            <div class="alert alert-success">
+                {{ session('success') }}
+            </div>
+        @endif
 
-        <div style="overflow-x:auto;">
-            <table style="width:100%; border-collapse:collapse; min-width:800px;">
+        @if($errors->any())
+            <div class="alert alert-error">
+                <strong>Terjadi kesalahan:</strong>
+                <ul style="margin: 8px 0 0 20px;">
+                    @foreach($errors->all() as $error)
+                        <li>{{ $error }}</li>
+                    @endforeach
+                </ul>
+            </div>
+        @endif
 
-                <thead>
-                    <tr style="background:#edf4f7; color:#102a43;">
-                        <th style="padding:14px; text-align:left;">No.</th>
-                        <th style="padding:14px; text-align:left;">Nama</th>
-                        <th style="padding:14px; text-align:left;">Email</th>
-                        <th style="padding:14px; text-align:left;">Role</th>
-                        <th style="padding:14px; text-align:left;">Status Akun</th>
-                        <th style="padding:14px; text-align:left;">Aksi</th>
-                    </tr>
-                </thead>
+        <section class="stats">
+            <div class="stat-card">
+                <div class="stat-icon">👥</div>
+                <p>Total Pengguna</p>
+                <h2>{{ $users->count() }}</h2>
+            </div>
 
-                <tbody>
-                    @forelse($users as $user)
-                        <tr style="border-bottom:1px solid #e2e8f0;">
+            <div class="stat-card">
+                <div class="stat-icon">🛡️</div>
+                <p>Administrator</p>
+                <h2>{{ $users->where('role', 'admin')->count() }}</h2>
+            </div>
 
-                            <td style="padding:14px;">{{ $loop->iteration }}</td>
+            <div class="stat-card">
+                <div class="stat-icon">📦</div>
+                <p>Manajer Gudang</p>
+                <h2>{{ $users->where('role', 'manager')->count() }}</h2>
+            </div>
 
-                            <td style="padding:14px; font-weight:bold; color:#102a43;">
-                                {{ $user->name }}
-                            </td>
+            <div class="stat-card">
+                <div class="stat-icon">🧑‍💼</div>
+                <p>Staff Gudang</p>
+                <h2>{{ $users->where('role', 'staff')->count() }}</h2>
+            </div>
+        </section>
 
-                            <td style="padding:14px;">
-                                {{ $user->email }}
-                            </td>
+        <section class="content-grid">
 
-                            <td style="padding:14px;">
-                                @if($user->role === 'admin')
-                                    Admin
-                                @elseif($user->role === 'manager')
-                                    Manajer Gudang
-                                @else
-                                    Staff Gudang
-                                @endif
-                            </td>
+            <div class="panel">
+                <h3>Tambah Pengguna</h3>
+                <p class="panel-description">
+                    Masukkan informasi untuk membuat akun pengguna baru.
+                </p>
 
-                            <td style="padding:14px;">
-                                @if($user->is_active)
-                                    <span class="status status-active">
-                                        Aktif
-                                    </span>
-                                @else
-                                    <span class="status status-inactive">
-                                        Nonaktif
-                                    </span>
-                                @endif
-                            </td>
+                <form action="{{ route('users.store') }}" method="POST">
+                    @csrf
 
-                            <td style="padding:14px; white-space:nowrap;">
-                                <a href="{{ route('users.edit', $user->id) }}"
-                                   style="color:#19758c; font-weight:bold; text-decoration:none;">
-                                    Edit
-                                </a>
+                    <div class="form-group">
+                        <label for="name">Nama Lengkap</label>
+                        <input
+                            type="text"
+                            id="name"
+                            name="name"
+                            value="{{ old('name') }}"
+                            placeholder="Masukkan nama lengkap"
+                            required
+                        >
+                    </div>
 
-                                <form action="{{ route('users.destroy', $user->id) }}"
-                                      method="POST"
-                                      style="display:inline;"
-                                      onsubmit="return confirm('Yakin ingin menghapus pengguna ini?')">
-                                    @csrf
-                                    @method('DELETE')
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            value="{{ old('email') }}"
+                            placeholder="contoh@email.com"
+                            required
+                        >
+                    </div>
 
-                                    <button type="submit"
-                                            style="color:#dc2626; background:none; border:none; cursor:pointer; margin-left:10px;">
-                                        Hapus
-                                    </button>
-                                </form>
-                            </td>
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Minimal 8 karakter"
+                            minlength="8"
+                            required
+                        >
+                    </div>
 
-                        </tr>
-                    @empty
-                        <tr>
-                            <td colspan="6" style="padding:20px; text-align:center; color:#64748b;">
-                                Belum ada pengguna.
-                            </td>
-                        </tr>
-                    @endforelse
-                </tbody>
+                    <div class="form-group">
+                        <label for="role">Peran Pengguna</label>
+                        <select id="role" name="role" required>
+                            <option value="">-- Pilih Peran --</option>
+                            <option value="admin" {{ old('role') == 'admin' ? 'selected' : '' }}>
+                                Admin
+                            </option>
+                            <option value="manager" {{ old('role') == 'manager' ? 'selected' : '' }}>
+                                Manajer Gudang
+                            </option>
+                            <option value="staff" {{ old('role') == 'staff' ? 'selected' : '' }}>
+                                Staff Gudang
+                            </option>
+                        </select>
+                    </div>
 
-            </table>
-        </div>
-    </section>
+                    <button type="submit" class="btn-primary">
+                        + Tambah Pengguna
+                    </button>
+                </form>
+            </div>
 
-</main>
+            <div class="panel">
+                <h3>Daftar Pengguna</h3>
+                <p class="panel-description">
+                    Informasi akun, peran, status, dan pengelolaan pengguna.
+                </p>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>No.</th>
+                                <th>Pengguna</th>
+                                <th>Email</th>
+                                <th>Peran</th>
+                                <th>Status</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            @forelse($users as $user)
+                                <tr>
+                                    <td>{{ $loop->iteration }}</td>
+
+                                    <td>
+                                        <span class="user-name">
+                                            {{ $user->name }}
+                                        </span>
+                                    </td>
+
+                                    <td>{{ $user->email }}</td>
+
+                                    <td>
+                                        @if($user->role === 'admin')
+                                            <span class="role-badge role-admin">
+                                                Admin
+                                            </span>
+                                        @elseif($user->role === 'manager')
+                                            <span class="role-badge role-manager">
+                                                Manajer Gudang
+                                            </span>
+                                        @else
+                                            <span class="role-badge role-staff">
+                                                Staff Gudang
+                                            </span>
+                                        @endif
+                                    </td>
+
+                                    <td>
+                                        @if($user->is_active)
+                                            <span class="status-badge status-active">
+                                                Aktif
+                                            </span>
+                                        @else
+                                            <span class="status-badge status-inactive">
+                                                Nonaktif
+                                            </span>
+                                        @endif
+                                    </td>
+
+                                    <td>
+                                        <div class="action-buttons">
+                                            <a
+                                                href="{{ route('users.edit', $user->id) }}"
+                                                class="btn-edit"
+                                            >
+                                                Edit
+                                            </a>
+
+                                            <form
+                                                action="{{ route('users.destroy', $user->id) }}"
+                                                method="POST"
+                                                class="delete-form"
+                                                onsubmit="return confirm('Yakin ingin menghapus pengguna ini?')"
+                                            >
+                                                @csrf
+                                                @method('DELETE')
+
+                                                <button type="submit" class="btn-delete">
+                                                    Hapus
+                                                </button>
+                                            </form>
+                                        </div>
+                                    </td>
+                                </tr>
+                            @empty
+                                <tr>
+                                    <td colspan="6" class="empty-state">
+                                        Belum ada data pengguna.
+                                    </td>
+                                </tr>
+                            @endforelse
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
 
 </body>
 </html>
