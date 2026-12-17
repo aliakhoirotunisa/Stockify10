@@ -4,9 +4,8 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Incoming;
-use App\Models\AuditLog;
 use App\Services\IncomingService;
-use Illuminate\Validation\ValidationException;
+use Illuminate\Validation\Rule;
 
 class IncomingController extends Controller
 {
@@ -35,11 +34,22 @@ class IncomingController extends Controller
     public function store(Request $request)
     {
         $validated = $request->validate([
-            'product_id' => 'required|exists:products,id',
-            'supplier_id' => 'required|exists:suppliers,id',
+            'product_id' => [
+                'required',
+                Rule::exists('products', 'id')
+                    ->where(fn ($query) => $query->where('is_active', true)),
+            ],
+            'supplier_id' => [
+                'required',
+                Rule::exists('suppliers', 'id')
+                    ->where(fn ($query) => $query->where('is_active', true)),
+            ],
             'quantity' => 'required|integer|min:1',
             'incoming_date' => 'required|date',
             'description' => 'nullable|string',
+        ], [
+            'product_id.exists' => 'Produk tidak tersedia atau sudah dinonaktifkan.',
+            'supplier_id.exists' => 'Supplier tidak tersedia atau sudah dinonaktifkan.',
         ]);
 
         $this->incomingService->createIncoming(

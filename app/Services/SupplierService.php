@@ -30,6 +30,8 @@ class SupplierService
 
     public function createSupplier(array $data, $userId, $ipAddress)
     {
+        $data['is_active'] = true;
+
         $supplier = $this->supplierRepository->create($data);
 
         $this->auditLogService->createLog([
@@ -64,22 +66,54 @@ class SupplierService
         return $supplier;
     }
 
-    public function deleteSupplier(
+    public function deactivateSupplier(
         Supplier $supplier,
         $userId,
         $ipAddress
     ) {
-        $supplierName = $supplier->name;
-        $supplierId = $supplier->id;
+        if (!$supplier->is_active) {
+            return false;
+        }
 
-        $this->supplierRepository->delete($supplier);
+        $supplierName = $supplier->name;
+
+        $this->supplierRepository->update($supplier, [
+            'is_active' => false,
+        ]);
 
         $this->auditLogService->createLog([
             'user_id' => $userId,
-            'action' => 'Hapus Supplier',
-            'description' => 'Menghapus supplier: ' . $supplierName,
+            'action' => 'Nonaktifkan Supplier',
+            'description' => 'Menonaktifkan supplier: ' . $supplierName,
             'auditable_type' => Supplier::class,
-            'auditable_id' => $supplierId,
+            'auditable_id' => $supplier->id,
+            'ip_address' => $ipAddress,
+        ]);
+
+        return true;
+    }
+
+    public function activateSupplier(
+        Supplier $supplier,
+        $userId,
+        $ipAddress
+    ) {
+        if ($supplier->is_active) {
+            return false;
+        }
+
+        $supplierName = $supplier->name;
+
+        $this->supplierRepository->update($supplier, [
+            'is_active' => true,
+        ]);
+
+        $this->auditLogService->createLog([
+            'user_id' => $userId,
+            'action' => 'Aktifkan Supplier',
+            'description' => 'Mengaktifkan kembali supplier: ' . $supplierName,
+            'auditable_type' => Supplier::class,
+            'auditable_id' => $supplier->id,
             'ip_address' => $ipAddress,
         ]);
 

@@ -21,10 +21,7 @@
             overflow-x: hidden;
         }
 
-        .mobile-menu-toggle {
-            display: none;
-        }
-
+        .mobile-menu-toggle,
         .sidebar-backdrop {
             display: none;
         }
@@ -41,7 +38,6 @@
             color: white;
             overflow-y: auto;
             z-index: 200;
-            transition: transform .3s ease;
         }
 
         .brand {
@@ -131,7 +127,7 @@
 
         .stats {
             display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
+            grid-template-columns: repeat(4, minmax(0, 1fr));
             gap: 18px;
             margin: 25px 0;
         }
@@ -218,7 +214,6 @@
             outline: none;
             font-size: 13px;
             background: #fbfdff;
-            transition: .2s;
             color: #183b56;
         }
 
@@ -229,8 +224,25 @@
             background: white;
         }
 
-        input::placeholder {
-            color: #a8b6c2;
+        input[type="file"] {
+            padding: 10px;
+        }
+
+        .field-help {
+            display: block;
+            color: #8294a5;
+            font-size: 11px;
+            margin-top: 7px;
+        }
+
+        .image-preview {
+            display: none;
+            margin-top: 12px;
+            width: 130px;
+            height: 130px;
+            object-fit: cover;
+            border-radius: 12px;
+            border: 1px solid #dce6ed;
         }
 
         .save-btn {
@@ -243,12 +255,6 @@
             font-size: 13px;
             font-weight: 650;
             cursor: pointer;
-            transition: .2s;
-        }
-
-        .save-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 15px rgba(25,117,140,.2);
         }
 
         .action-buttons {
@@ -275,29 +281,28 @@
             font-size: 12px;
         }
 
-        .import-btn {
-            padding: 11px 16px;
-            background: #eaf4fb;
-            color: #17618a;
-            border: 1px solid #c7e1f1;
-            border-radius: 9px;
-            font-size: 13px;
-            font-weight: 700;
-            cursor: pointer;
-            white-space: nowrap;
-        }
-
+        .import-btn,
         .export-btn {
             display: inline-block;
             padding: 11px 16px;
-            background: #e5f7ed;
-            color: #237448;
-            border: 1px solid #bce8ce;
             border-radius: 9px;
-            text-decoration: none;
             font-size: 13px;
             font-weight: 700;
             white-space: nowrap;
+        }
+
+        .import-btn {
+            background: #eaf4fb;
+            color: #17618a;
+            border: 1px solid #c7e1f1;
+            cursor: pointer;
+        }
+
+        .export-btn {
+            background: #e5f7ed;
+            color: #237448;
+            border: 1px solid #bce8ce;
+            text-decoration: none;
         }
 
         .success {
@@ -346,7 +351,7 @@
         table {
             width: 100%;
             border-collapse: collapse;
-            min-width: 1050px;
+            min-width: 1250px;
         }
 
         th {
@@ -376,6 +381,26 @@
             font-weight: 700;
         }
 
+        .product-image {
+            width: 55px;
+            height: 55px;
+            object-fit: cover;
+            border-radius: 9px;
+            border: 1px solid #e3ebf0;
+        }
+
+        .no-image {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 55px;
+            height: 55px;
+            background: #edf4f7;
+            border-radius: 9px;
+            color: #8294a5;
+            font-size: 10px;
+        }
+
         .sku {
             background: #eaf4f7;
             color: #19758c;
@@ -400,25 +425,47 @@
             color: #b56a12;
         }
 
-        .edit-btn {
+        .status-badge {
             display: inline-block;
-            background: #19758c;
-            color: white;
-            padding: 8px 11px;
-            border-radius: 7px;
-            text-decoration: none;
+            padding: 6px 10px;
+            border-radius: 20px;
             font-size: 11px;
+            font-weight: 700;
         }
 
-        .delete-btn {
-            background: #dc5656;
+        .status-active {
+            background: #e5f7ed;
+            color: #237448;
+        }
+
+        .status-inactive {
+            background: #fff0f0;
+            color: #bd3838;
+        }
+
+        .edit-btn,
+        .deactivate-btn,
+        .activate-btn {
+            display: inline-block;
             color: white;
             padding: 8px 11px;
             border: none;
             border-radius: 7px;
-            cursor: pointer;
+            text-decoration: none;
             font-size: 11px;
-            margin-left: 4px;
+            cursor: pointer;
+        }
+
+        .edit-btn {
+            background: #19758c;
+        }
+
+        .deactivate-btn {
+            background: #dc5656;
+        }
+
+        .activate-btn {
+            background: #237448;
         }
 
         .empty {
@@ -460,20 +507,12 @@
                 color: white;
                 font-size: 23px;
                 cursor: pointer;
-                box-shadow: 0 4px 12px rgba(16,42,67,.2);
             }
 
             .sidebar {
-                position: fixed;
-                top: 0;
-                left: 0;
                 width: min(280px, 85vw);
-                height: 100vh;
-                height: 100dvh;
-                padding: 25px 16px;
                 transform: translateX(-105%);
                 transition: transform .3s ease;
-                z-index: 200;
             }
 
             .sidebar.open {
@@ -496,21 +535,6 @@
                 visibility: visible;
             }
 
-            .brand-caption {
-                margin-bottom: 25px;
-            }
-
-            .menu-title {
-                display: block;
-            }
-
-            .sidebar a {
-                display: flex;
-                width: 100%;
-                margin: 0 0 7px;
-                padding: 13px 14px;
-            }
-
             .main {
                 width: 100%;
                 margin-left: 0;
@@ -520,62 +544,34 @@
             .topbar {
                 align-items: flex-start;
                 flex-direction: column;
-                gap: 12px;
-                margin-bottom: 22px;
             }
 
             h1 {
                 font-size: 24px;
             }
 
-            .profile {
-                font-size: 12px;
-            }
-
             .stats {
                 grid-template-columns: repeat(2, minmax(0, 1fr));
                 gap: 10px;
-                margin: 20px 0;
             }
 
             .stat-card {
                 padding: 15px;
             }
 
-            .stat-card h2 {
-                font-size: 23px;
-            }
-
-            .stat-card p {
-                font-size: 11px;
-            }
-
             .card {
                 padding: 18px 15px;
-                border-radius: 14px;
             }
 
             .form-grid {
                 grid-template-columns: minmax(0, 1fr);
-                gap: 15px;
             }
 
             .save-btn {
                 width: 100%;
             }
 
-            .table-header {
-                align-items: flex-start;
-                flex-direction: column;
-                gap: 15px;
-            }
-
-            .action-buttons {
-                width: 100%;
-                flex-direction: column;
-                align-items: stretch;
-            }
-
+            .action-buttons,
             .import-form {
                 width: 100%;
                 flex-direction: column;
@@ -592,12 +588,8 @@
                 text-align: center;
             }
 
-            .table-wrap {
-                margin-top: 5px;
-            }
-
             table {
-                min-width: 1050px;
+                min-width: 1250px;
             }
         }
 
@@ -605,460 +597,590 @@
             .stats {
                 grid-template-columns: minmax(0, 1fr);
             }
-
-            .main {
-                padding-left: 12px;
-                padding-right: 12px;
-            }
         }
     </style>
 </head>
 
 <body>
 
-    <button
-        class="mobile-menu-toggle"
-        id="mobileMenuToggle"
-        type="button"
-        aria-label="Buka menu"
-        aria-expanded="false">
-        ☰
-    </button>
+<button
+    class="mobile-menu-toggle"
+    id="mobileMenuToggle"
+    type="button"
+    aria-label="Buka menu"
+    aria-expanded="false">
+    ☰
+</button>
 
-    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+<div class="sidebar-backdrop" id="sidebarBackdrop"></div>
 
-    <aside class="sidebar" id="sidebar">
+<aside class="sidebar" id="sidebar">
 
-        <div class="brand">Stockify<span>.</span></div>
-        <div class="brand-caption">INVENTORY MANAGEMENT SYSTEM</div>
+    <div class="brand">Stockify<span>.</span></div>
+    <div class="brand-caption">INVENTORY MANAGEMENT SYSTEM</div>
 
-        <div class="menu-title">MENU UTAMA</div>
+    <div class="menu-title">MENU UTAMA</div>
 
-        <a href="{{ url('/dashboard') }}">▦ Dashboard</a>
-        <a href="{{ url('/products') }}" class="active">▣ Data Produk</a>
+    <a href="{{ url('/dashboard') }}">▦ Dashboard</a>
+    <a href="{{ url('/products') }}" class="active">▣ Data Produk</a>
 
-        @if(in_array(auth()->user()->role, ['admin', 'manager']))
-            <a href="{{ url('/suppliers') }}">♧ Data Supplier</a>
-        @endif
+    @if(in_array(auth()->user()->role, ['admin', 'manager']))
+        <a href="{{ url('/suppliers') }}">♧ Data Supplier</a>
+    @endif
 
-        <a href="{{ url('/incomings') }}">⇄ Barang Masuk</a>
-        <a href="{{ url('/outgoings') }}">⇄ Barang Keluar</a>
-        <a href="{{ url('/stock-opnames') }}">▤ Stock Opname</a>
+    <a href="{{ url('/incomings') }}">⇄ Barang Masuk</a>
+    <a href="{{ url('/outgoings') }}">⇄ Barang Keluar</a>
+    <a href="{{ url('/stock-opnames') }}">▤ Stock Opname</a>
 
-        <div class="menu-title">AKUN</div>
-        <a href="{{ url('/dashboard') }}">⚙ Kembali ke Dashboard</a>
+    <div class="menu-title">AKUN</div>
+    <a href="{{ url('/dashboard') }}">⚙ Kembali ke Dashboard</a>
 
-    </aside>
+</aside>
 
-    <main class="main">
+<main class="main">
 
-        <div class="topbar">
-            <div>
-                <small>Stockify / Menu Utama /</small>
-                <h1>Data Produk</h1>
-                <p class="subtitle">
-                    Kelola dan pantau seluruh persediaan produk dengan mudah.
-                </p>
-            </div>
-
-            <div class="profile">
-                ✦ Sistem Persediaan Stockify
-            </div>
+    <div class="topbar">
+        <div>
+            <small>Stockify / Menu Utama /</small>
+            <h1>Data Produk</h1>
+            <p class="subtitle">
+                Kelola dan pantau seluruh persediaan produk dengan mudah.
+            </p>
         </div>
 
-        @if (session('success'))
-            <div class="success">
-                ✓ {{ session('success') }}
-            </div>
-        @endif
+        <div class="profile">
+            ✦ Sistem Persediaan Stockify
+        </div>
+    </div>
 
-        @if ($errors->any())
-            <div class="error">
-                <strong>Periksa kembali data yang dimasukkan:</strong>
-                <ul>
-                    @foreach ($errors->all() as $error)
-                        <li>{{ $error }}</li>
-                    @endforeach
-                </ul>
-            </div>
-        @endif
+    @if (session('success'))
+        <div class="success">
+            ✓ {{ session('success') }}
+        </div>
+    @endif
 
-        @php
-            $totalProducts = $products->count();
-            $totalStock = $products->sum('stock');
+    @if ($errors->any())
+        <div class="error">
+            <strong>Periksa kembali data yang dimasukkan:</strong>
+            <ul>
+                @foreach ($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+        </div>
+    @endif
 
-            $lowStockCount = $products->filter(function ($product) {
+    @php
+        $totalProducts = $products->count();
+        $totalActiveProducts = $products->where('is_active', true)->count();
+        $totalInactiveProducts = $products->where('is_active', false)->count();
+
+        $totalStock = $products
+            ->where('is_active', true)
+            ->sum('stock');
+
+        $lowStockCount = $products
+            ->where('is_active', true)
+            ->filter(function ($product) {
                 return $product->stock <= $product->minimum_stock;
             })->count();
 
-            $canManageProducts = auth()->user()->role === 'manager';
+        $canManageProducts = auth()->user()->role === 'manager';
 
-            $canExportProducts = in_array(
-                auth()->user()->role,
-                ['admin', 'manager', 'staff']
-            );
-        @endphp
+        $canExportProducts = in_array(
+            auth()->user()->role,
+            ['admin', 'manager', 'staff']
+        );
+    @endphp
 
-        <section class="stats">
+    <section class="stats">
 
-            <div class="stat-card">
-                <div class="stat-icon">📦</div>
-                <p>Total Jenis Produk</p>
-                <h2>{{ $totalProducts }}</h2>
-            </div>
+        <div class="stat-card">
+            <div class="stat-icon">📦</div>
+            <p>Total Jenis Produk</p>
+            <h2>{{ $totalProducts }}</h2>
+        </div>
 
-            <div class="stat-card">
-                <div class="stat-icon">📊</div>
-                <p>Total Stok Barang</p>
-                <h2>{{ number_format($totalStock, 0, ',', '.') }}</h2>
-            </div>
+        <div class="stat-card">
+            <div class="stat-icon">✓</div>
+            <p>Produk Aktif</p>
+            <h2>{{ $totalActiveProducts }}</h2>
+        </div>
 
-            <div class="stat-card">
-                <div class="stat-icon">⚠️</div>
-                <p>Produk Stok Menipis</p>
-                <h2>{{ $lowStockCount }}</h2>
-            </div>
+        <div class="stat-card">
+            <div class="stat-icon">⏸</div>
+            <p>Produk Nonaktif</p>
+            <h2>{{ $totalInactiveProducts }}</h2>
+        </div>
 
-        </section>
+        <div class="stat-card">
+            <div class="stat-icon">📊</div>
+            <p>Total Stok Produk Aktif</p>
+            <h2>{{ number_format($totalStock, 0, ',', '.') }}</h2>
+        </div>
 
-        @if ($canManageProducts)
-            <section class="card">
+    </section>
 
-                <div class="card-heading">
-                    <h2>＋ Tambah Produk Baru</h2>
-                    <p>
-                        Masukkan informasi produk yang ingin ditambahkan ke persediaan.
-                    </p>
-                </div>
+    <section class="stats" style="grid-template-columns: minmax(0, 1fr); margin-top: -5px;">
 
-                <form action="{{ url('/products') }}" method="POST">
-                    @csrf
+        <div class="stat-card">
+            <div class="stat-icon">⚠️</div>
+            <p>Produk Aktif dengan Stok Menipis</p>
+            <h2>{{ $lowStockCount }}</h2>
+        </div>
 
-                    <div class="form-grid">
+    </section>
 
-                        <div>
-                            <label>Nama Produk</label>
-                            <input
-                                type="text"
-                                name="name"
-                                placeholder="Contoh: Kemeja Casual"
-                                value="{{ old('name') }}"
-                                required>
-                        </div>
-
-                        <div>
-                            <label>Kategori</label>
-                            <select name="category_id" required>
-                                <option value="">-- Pilih Kategori --</option>
-                                @foreach ($categories as $category)
-                                    <option
-                                        value="{{ $category->id }}"
-                                        {{ old('category_id') == $category->id ? 'selected' : '' }}>
-                                        {{ $category->name }}
-                                    </option>
-                                @endforeach
-                            </select>
-                        </div>
-
-                        <div>
-                            <label>Kode Produk (SKU)</label>
-                            <input
-                                type="text"
-                                name="sku"
-                                placeholder="Contoh: KMS001"
-                                value="{{ old('sku') }}"
-                                required>
-                        </div>
-
-                        <div>
-                            <label>Ukuran</label>
-                            <input
-                                type="text"
-                                name="size"
-                                placeholder="Contoh: M, L, XL"
-                                value="{{ old('size') }}">
-                        </div>
-
-                        <div>
-                            <label>Warna</label>
-                            <input
-                                type="text"
-                                name="color"
-                                placeholder="Contoh: Hitam"
-                                value="{{ old('color') }}">
-                        </div>
-
-                        <div>
-                            <label>Berat</label>
-                            <input
-                                type="number"
-                                name="weight"
-                                min="0"
-                                step="any"
-                                placeholder="Contoh: 0.5 (kg)"
-                                value="{{ old('weight') }}">
-                        </div>
-
-                        <div>
-                            <label>Harga Produk (Rp)</label>
-                            <input
-                                type="number"
-                                name="price"
-                                placeholder="Contoh: 150000"
-                                min="0"
-                                value="{{ old('price') }}"
-                                required>
-                        </div>
-
-                        <div>
-                            <label>Jumlah Stok</label>
-                            <input
-                                type="number"
-                                name="stock"
-                                placeholder="Contoh: 25"
-                                min="0"
-                                value="{{ old('stock') }}"
-                                required>
-                        </div>
-
-                        <div>
-                            <label>Minimum Stok</label>
-                            <input
-                                type="number"
-                                name="minimum_stock"
-                                placeholder="Contoh: 5"
-                                min="0"
-                                value="{{ old('minimum_stock', 5) }}"
-                                required>
-                        </div>
-
-                    </div>
-
-                    <button type="submit" class="save-btn">
-                        ＋ Simpan Produk
-                    </button>
-                </form>
-
-            </section>
-        @endif
-
+    @if ($canManageProducts)
         <section class="card">
 
-            <div class="table-header">
+            <div class="card-heading">
+                <h2>＋ Tambah Produk Baru</h2>
+                <p>
+                    Masukkan informasi produk yang ingin ditambahkan ke persediaan.
+                </p>
+            </div>
 
-                <div class="card-heading">
-                    <h2>Daftar Produk</h2>
-                    <p>
-                        Informasi produk yang tersimpan dalam sistem Stockify.
-                    </p>
+            <form
+                action="{{ url('/products') }}"
+                method="POST"
+                enctype="multipart/form-data">
+
+                @csrf
+
+                <div class="form-grid">
+
+                    <div>
+                        <label>Nama Produk</label>
+                        <input
+                            type="text"
+                            name="name"
+                            placeholder="Contoh: Kemeja Casual"
+                            value="{{ old('name') }}"
+                            required>
+                    </div>
+
+                    <div>
+                        <label>Kategori</label>
+                        <select name="category_id" required>
+                            <option value="">-- Pilih Kategori --</option>
+                            @foreach ($categories as $category)
+                                <option
+                                    value="{{ $category->id }}"
+                                    {{ old('category_id') == $category->id ? 'selected' : '' }}>
+                                    {{ $category->name }}
+                                </option>
+                            @endforeach
+                        </select>
+                    </div>
+
+                    <div>
+                        <label>Kode Produk (SKU)</label>
+                        <input
+                            type="text"
+                            name="sku"
+                            placeholder="Contoh: KMS001"
+                            value="{{ old('sku') }}"
+                            required>
+                    </div>
+
+                    <div>
+                        <label>Foto Produk</label>
+                        <input
+                            type="file"
+                            name="image"
+                            id="productImage"
+                            accept="image/jpeg,image/png,image/jpg,image/webp">
+
+                        <small class="field-help">
+                            Format JPG, JPEG, PNG, atau WEBP. Maksimal 2 MB.
+                        </small>
+
+                        <img
+                            id="imagePreview"
+                            class="image-preview"
+                            alt="Pratinjau foto produk">
+                    </div>
+
+                    <div>
+                        <label>Ukuran</label>
+                        <input
+                            type="text"
+                            name="size"
+                            placeholder="Contoh: M, L, XL"
+                            value="{{ old('size') }}">
+                    </div>
+
+                    <div>
+                        <label>Warna</label>
+                        <input
+                            type="text"
+                            name="color"
+                            placeholder="Contoh: Hitam"
+                            value="{{ old('color') }}">
+                    </div>
+
+                    <div>
+                        <label>Berat</label>
+                        <input
+                            type="number"
+                            name="weight"
+                            min="0"
+                            step="any"
+                            placeholder="Contoh: 0.5 (kg)"
+                            value="{{ old('weight') }}">
+                    </div>
+
+                    <div>
+                        <label>Harga Produk (Rp)</label>
+                        <input
+                            type="number"
+                            name="price"
+                            placeholder="Contoh: 150000"
+                            min="0"
+                            value="{{ old('price') }}"
+                            required>
+                    </div>
+
+                    <div>
+                        <label>Jumlah Stok</label>
+                        <input
+                            type="number"
+                            name="stock"
+                            placeholder="Contoh: 25"
+                            min="0"
+                            value="{{ old('stock') }}"
+                            required>
+                    </div>
+
+                    <div>
+                        <label>Minimum Stok</label>
+                        <input
+                            type="number"
+                            name="minimum_stock"
+                            placeholder="Contoh: 5"
+                            min="0"
+                            value="{{ old('minimum_stock', 5) }}"
+                            required>
+                    </div>
+
                 </div>
 
-                <div class="action-buttons">
+                <button type="submit" class="save-btn">
+                    ＋ Simpan Produk
+                </button>
 
-                    @if ($canManageProducts)
-                        <form
-                            action="{{ route('products.import') }}"
-                            method="POST"
-                            enctype="multipart/form-data"
-                            class="import-form">
+            </form>
 
-                            @csrf
+        </section>
+    @endif
 
-                            <input
-                                type="file"
-                                name="file"
-                              accept=".xlsx,.xls"
-                                required>
+    <section class="card">
 
-                            <button type="submit" class="import-btn">
-                                ↑ Import Excel
-                            </button>
+        <div class="table-header">
 
-                        </form>
-                    @endif
+            <div class="card-heading">
+                <h2>Daftar Produk</h2>
+                <p>
+                    Produk aktif dan nonaktif tetap ditampilkan agar riwayat data terjaga.
+                </p>
+            </div>
 
-                    @if ($canExportProducts)
-                        <a
-                            href="{{ route('products.export') }}"
-                            class="export-btn">
-                            ↓ Export Excel
-                        </a>
-                    @endif
+            <div class="action-buttons">
 
-                </div>
+                @if ($canManageProducts)
+                    <form
+                        action="{{ route('products.import') }}"
+                        method="POST"
+                        enctype="multipart/form-data"
+                        class="import-form">
+
+                        @csrf
+
+                        <input
+                            type="file"
+                            name="file"
+                            accept=".xlsx,.xls,.csv"
+                            required>
+
+                        <button type="submit" class="import-btn">
+                            ↑ Import Excel / CSV
+                        </button>
+
+                    </form>
+                @endif
+
+                @if ($canExportProducts)
+                    <a
+                        href="{{ route('products.export.csv') }}"
+                        class="export-btn">
+                        ↓ Export CSV
+                    </a>
+
+                    <a
+                        href="{{ route('products.export') }}"
+                        class="export-btn">
+                        ↓ Export Excel
+                    </a>
+                @endif
 
             </div>
 
-            <div class="table-wrap">
+        </div>
 
-                <table>
-                    <thead>
+        <div class="table-wrap">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>No</th>
+                        <th>Foto</th>
+                        <th>Nama Produk</th>
+                        <th>Kategori</th>
+                        <th>SKU</th>
+                        <th>Ukuran</th>
+                        <th>Warna</th>
+                        <th>Berat</th>
+                        <th>Harga</th>
+                        <th>Stok</th>
+                        <th>Status</th>
+
+                        @if ($canManageProducts)
+                            <th>Aksi</th>
+                        @endif
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    @forelse ($products as $index => $product)
+
+                        @php
+                            $productAttributes = $product->attributes->keyBy('name');
+
+                            $size = $productAttributes->get('Ukuran')?->pivot->value
+                                ?? $product->size;
+
+                            $color = $productAttributes->get('Warna')?->pivot->value
+                                ?? $product->color;
+
+                            $weight = $productAttributes->get('Berat')?->pivot->value;
+                        @endphp
+
                         <tr>
-                            <th>No</th>
-                            <th>Nama Produk</th>
-                            <th>Kategori</th>
-                            <th>SKU</th>
-                            <th>Ukuran</th>
-                            <th>Warna</th>
-                            <th>Berat</th>
-                            <th>Harga</th>
-                            <th>Stok</th>
+                            <td>{{ $index + 1 }}</td>
+
+                            <td>
+                                @if ($product->image)
+                                    <img
+                                        src="{{ asset('storage/' . $product->image) }}"
+                                        alt="Foto {{ $product->name }}"
+                                        class="product-image">
+                                @else
+                                    <div class="no-image">Tidak ada foto</div>
+                                @endif
+                            </td>
+
+                            <td class="product-name">
+                                {{ $product->name }}
+                            </td>
+
+                            <td>
+                                {{ $product->categoryRelation?->name ?? $product->category ?? '-' }}
+                            </td>
+
+                            <td>
+                                <span class="sku">
+                                    {{ $product->sku }}
+                                </span>
+                            </td>
+
+                            <td>{{ $size ?: '-' }}</td>
+                            <td>{{ $color ?: '-' }}</td>
+                            <td>{{ $weight ? $weight . ' kg' : '-' }}</td>
+
+                            <td>
+                                Rp{{ number_format($product->price, 0, ',', '.') }}
+                            </td>
+
+                            <td>
+                                <span class="stock-badge {{ $product->stock <= $product->minimum_stock ? 'low-stock' : '' }}">
+                                    {{ $product->stock }} unit
+                                </span>
+                            </td>
+
+                            <td>
+                                @if ($product->is_active)
+                                    <span class="status-badge status-active">
+                                        Aktif
+                                    </span>
+                                @else
+                                    <span class="status-badge status-inactive">
+                                        Nonaktif
+                                    </span>
+                                @endif
+                            </td>
 
                             @if ($canManageProducts)
-                                <th>Aksi</th>
-                            @endif
-                        </tr>
-                    </thead>
-
-                    <tbody>
-
-                        @forelse ($products as $index => $product)
-
-                            @php
-                                $productAttributes = $product->attributes->keyBy('name');
-
-                                $size = $productAttributes->get('Ukuran')?->pivot->value
-                                    ?? $product->size;
-
-                                $color = $productAttributes->get('Warna')?->pivot->value
-                                    ?? $product->color;
-
-                                $weight = $productAttributes->get('Berat')?->pivot->value;
-                            @endphp
-
-                            <tr>
-                                <td>{{ $index + 1 }}</td>
-
-                                <td class="product-name">
-                                    {{ $product->name }}
-                                </td>
-
                                 <td>
-                                    {{ $product->categoryRelation?->name ?? $product->category ?? '-' }}
-                                </td>
 
-                                <td>
-                                    <span class="sku">
-                                        {{ $product->sku }}
-                                    </span>
-                                </td>
+                                    <a
+                                        href="{{ url('/products/' . $product->id . '/edit') }}"
+                                        class="edit-btn">
+                                        Edit
+                                    </a>
 
-                                <td>{{ $size ?: '-' }}</td>
-                                <td>{{ $color ?: '-' }}</td>
-                                <td>{{ $weight ? $weight . ' kg' : '-' }}</td>
-
-                                <td>
-                                    Rp{{ number_format($product->price, 0, ',', '.') }}
-                                </td>
-
-                                <td>
-                                    <span class="stock-badge {{ $product->stock <= $product->minimum_stock ? 'low-stock' : '' }}">
-                                        {{ $product->stock }} unit
-                                    </span>
-                                </td>
-
-                                @if ($canManageProducts)
-                                    <td>
-
-                                        <a
-                                            href="{{ url('/products/' . $product->id . '/edit') }}"
-                                            class="edit-btn">
-                                            Edit
-                                        </a>
+                                    @if ($product->is_active)
 
                                         <form
-                                            action="{{ url('/products/' . $product->id) }}"
+                                            action="{{ route('products.deactivate', $product->id) }}"
                                             method="POST"
                                             style="display:inline;"
-                                            onsubmit="return confirm('Yakin ingin menghapus produk ini?')">
+                                            onsubmit="return confirm('Nonaktifkan produk ini? Riwayat transaksinya tetap disimpan.')">
 
                                             @csrf
-                                            @method('DELETE')
+                                            @method('PATCH')
 
-                                            <button type="submit" class="delete-btn">
-                                                Hapus
+                                            <button type="submit" class="deactivate-btn">
+                                                Nonaktifkan
                                             </button>
 
                                         </form>
 
-                                    </td>
-                                @endif
-
-                            </tr>
-
-                        @empty
-
-                            <tr>
-                                <td
-                                    colspan="{{ $canManageProducts ? 10 : 9 }}"
-                                    class="empty">
-
-                                    📦
-                                    <br><br>
-
-                                    Belum ada produk yang tersimpan.
-                                    <br>
-
-                                    @if ($canManageProducts)
-                                        Silakan tambahkan produk melalui formulir di atas.
                                     @else
-                                        Belum ada data produk untuk ditampilkan.
+
+                                        <form
+                                            action="{{ route('products.activate', $product->id) }}"
+                                            method="POST"
+                                            style="display:inline;"
+                                            onsubmit="return confirm('Aktifkan kembali produk ini?')">
+
+                                            @csrf
+                                            @method('PATCH')
+
+                                            <button type="submit" class="activate-btn">
+                                                Aktifkan
+                                            </button>
+
+                                        </form>
+
                                     @endif
 
                                 </td>
-                            </tr>
+                            @endif
 
-                        @endforelse
+                        </tr>
 
-                    </tbody>
-                </table>
+                    @empty
 
-            </div>
+                        <tr>
+                            <td
+                                colspan="{{ $canManageProducts ? 12 : 11 }}"
+                                class="empty">
 
-        </section>
+                                📦
+                                <br><br>
 
-    </main>
+                                Belum ada produk yang tersimpan.
+                                <br>
 
-    <script>
-        const menuButton = document.getElementById('mobileMenuToggle');
-        const sidebar = document.getElementById('sidebar');
-        const backdrop = document.getElementById('sidebarBackdrop');
+                                @if ($canManageProducts)
+                                    Silakan tambahkan produk melalui formulir di atas.
+                                @else
+                                    Belum ada data produk untuk ditampilkan.
+                                @endif
 
-        function closeMenu() {
-            sidebar.classList.remove('open');
-            backdrop.classList.remove('show');
+                            </td>
+                        </tr>
 
-            menuButton.setAttribute('aria-expanded', 'false');
-            menuButton.setAttribute('aria-label', 'Buka menu');
-            menuButton.textContent = '☰';
+                    @endforelse
+
+                </tbody>
+            </table>
+
+        </div>
+
+    </section>
+
+</main>
+
+<script>
+    const menuButton = document.getElementById('mobileMenuToggle');
+    const sidebar = document.getElementById('sidebar');
+    const backdrop = document.getElementById('sidebarBackdrop');
+
+    function closeMenu() {
+        sidebar.classList.remove('open');
+        backdrop.classList.remove('show');
+
+        menuButton.setAttribute('aria-expanded', 'false');
+        menuButton.setAttribute('aria-label', 'Buka menu');
+        menuButton.textContent = '☰';
+    }
+
+    menuButton.addEventListener('click', function () {
+        const isOpen = sidebar.classList.toggle('open');
+
+        backdrop.classList.toggle('show', isOpen);
+
+        menuButton.setAttribute('aria-expanded', isOpen);
+        menuButton.setAttribute(
+            'aria-label',
+            isOpen ? 'Tutup menu' : 'Buka menu'
+        );
+
+        menuButton.textContent = isOpen ? '✕' : '☰';
+    });
+
+    backdrop.addEventListener('click', closeMenu);
+
+    document.querySelectorAll('.sidebar a').forEach(link => {
+        link.addEventListener('click', closeMenu);
+    });
+
+    window.addEventListener('resize', function () {
+        if (window.innerWidth > 650) {
+            closeMenu();
+        }
+    });
+
+    // Pratinjau foto sebelum formulir dikirim.
+    const imageInput = document.getElementById('productImage');
+    const imagePreview = document.getElementById('imagePreview');
+
+    imageInput.addEventListener('change', function () {
+        const file = this.files[0];
+
+        if (!file) {
+            imagePreview.src = '';
+            imagePreview.style.display = 'none';
+            return;
         }
 
-        menuButton.addEventListener('click', function () {
-            const isOpen = sidebar.classList.toggle('open');
+        const allowedTypes = [
+            'image/jpeg',
+            'image/png',
+            'image/webp'
+        ];
 
-            backdrop.classList.toggle('show', isOpen);
+        if (!allowedTypes.includes(file.type)) {
+            alert('Pilih file gambar JPG, JPEG, PNG, atau WEBP.');
+            this.value = '';
+            imagePreview.style.display = 'none';
+            return;
+        }
 
-            menuButton.setAttribute('aria-expanded', isOpen);
-            menuButton.setAttribute(
-                'aria-label',
-                isOpen ? 'Tutup menu' : 'Buka menu'
-            );
+        if (file.size > 2 * 1024 * 1024) {
+            alert('Ukuran foto maksimal 2 MB.');
+            this.value = '';
+            imagePreview.style.display = 'none';
+            return;
+        }
 
-            menuButton.textContent = isOpen ? '✕' : '☰';
-        });
-
-        backdrop.addEventListener('click', closeMenu);
-
-        document.querySelectorAll('.sidebar a').forEach(link => {
-            link.addEventListener('click', closeMenu);
-        });
-
-        window.addEventListener('resize', function () {
-            if (window.innerWidth > 650) {
-                closeMenu();
-            }
-        });
-    </script>
+        imagePreview.src = URL.createObjectURL(file);
+        imagePreview.style.display = 'block';
+    });
+</script>
 
 </body>
 </html>

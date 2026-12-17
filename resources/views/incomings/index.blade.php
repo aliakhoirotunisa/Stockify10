@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="id">
 
@@ -367,6 +368,24 @@
 
         .confirm-btn:hover {
             background: #164e63;
+            transform: translateY(-1px);
+        }
+
+        .delete-btn {
+            margin-top: 8px;
+            padding: 10px 13px;
+            border: none;
+            border-radius: 8px;
+            background: #dc3545;
+            color: white;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .delete-btn:hover {
+            background: #b02a37;
             transform: translateY(-1px);
         }
 
@@ -780,6 +799,26 @@
                                         <span class="confirm-info">
                                             Hanya melihat.
                                         </span>
+
+                                    @endif
+
+                                    {{-- Hapus hanya untuk Manager --}}
+                                    @if(auth()->user()->role === 'manager')
+
+                                        <form
+                                            action="{{ route('incomings.destroy', $incoming->id) }}"
+                                            method="POST"
+                                            onsubmit="return confirm('Yakin ingin menghapus transaksi barang masuk ini? Jika sudah dikonfirmasi, stok produk akan dikurangi kembali.')"
+                                        >
+
+                                            @csrf
+                                            @method('DELETE')
+
+                                            <button type="submit" class="delete-btn">
+                                                🗑 Hapus
+                                            </button>
+
+                                        </form>
 
                                     @endif
 

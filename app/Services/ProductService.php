@@ -25,25 +25,25 @@ class ProductService
         $this->auditLogService = $auditLogService;
     }
 
-    // Mengambil seluruh produk
+    // Mengambil seluruh produk, termasuk produk nonaktif.
     public function getAllProducts()
     {
         return $this->productRepository->getAll();
     }
 
-    // Mengambil seluruh kategori untuk form produk
+    // Mengambil seluruh kategori untuk form produk.
     public function getAllCategories()
     {
         return $this->categoryService->getAllCategories();
     }
 
-    // Mengambil produk berdasarkan ID
+    // Mengambil produk berdasarkan ID.
     public function getProductById($id)
     {
         return $this->productRepository->findById($id);
     }
 
-    // Menambahkan produk
+    // Menambahkan produk.
     public function createProduct(array $data, $userId, $ipAddress)
     {
         return DB::transaction(function () use ($data, $userId, $ipAddress) {
@@ -61,6 +61,8 @@ class ProductService
                 'price' => $data['price'],
                 'stock' => $data['stock'],
                 'minimum_stock' => $data['minimum_stock'],
+                'image' => $data['image'] ?? null,
+                'is_active' => true,
             ]);
 
             $this->syncProductAttributes($product, $data);
@@ -77,7 +79,7 @@ class ProductService
         });
     }
 
-    // Memperbarui produk
+    // Memperbarui produk.
     public function updateProduct(
         Product $product,
         array $data,
@@ -103,6 +105,9 @@ class ProductService
                 'price' => $data['price'],
                 'stock' => $data['stock'],
                 'minimum_stock' => $data['minimum_stock'],
+                'image' => array_key_exists('image', $data)
+                    ? $data['image']
+                    : $product->image,
             ]);
 
             $this->syncProductAttributes($product, $data);
@@ -119,29 +124,73 @@ class ProductService
         });
     }
 
-    // Menghapus produk
-    public function deleteProduct(Product $product, $userId, $ipAddress)
+    // Menonaktifkan produk tanpa menghapus data dan riwayat transaksi.
+    public function deactivateProduct(Product $product, $userId, $ipAddress)
     {
         return DB::transaction(function () use (
             $product,
             $userId,
             $ipAddress
         ) {
-            $productName = $product->name;
+            $product = $this->productRepository
+                ->findById($product->id);
+
+            if (!$product->is_active) {
+                throw new \RuntimeException(
+                    'Produk sudah dalam keadaan nonaktif.'
+                );
+            }
+
+            $this->productRepository->update($product, [
+                'is_active' => false,
+            ]);
 
             $this->writeAuditLog(
                 $userId,
                 $ipAddress,
-                'Hapus Produk',
-                'Menghapus produk ' . $productName,
+                'Nonaktifkan Produk',
+                'Menonaktifkan produk ' . $product->name,
                 $product
             );
 
-            return $this->productRepository->delete($product);
+            return $product;
         });
     }
 
-    // Mencatat aktivitas export produk
+    // Mengaktifkan kembali produk yang sebelumnya dinonaktifkan.
+    public function activateProduct(Product $product, $userId, $ipAddress)
+    {
+        return DB::transaction(function () use (
+            $product,
+            $userId,
+            $ipAddress
+        ) {
+            $product = $this->productRepository
+                ->findById($product->id);
+
+            if ($product->is_active) {
+                throw new \RuntimeException(
+                    'Produk sudah dalam keadaan aktif.'
+                );
+            }
+
+            $this->productRepository->update($product, [
+                'is_active' => true,
+            ]);
+
+            $this->writeAuditLog(
+                $userId,
+                $ipAddress,
+                'Aktifkan Produk',
+                'Mengaktifkan kembali produk ' . $product->name,
+                $product
+            );
+
+            return $product;
+        });
+    }
+
+    // Mencatat aktivitas export produk.
     public function logProductExport($userId, $ipAddress)
     {
         $this->writeAuditLog(
@@ -152,7 +201,7 @@ class ProductService
         );
     }
 
-    // Mencatat aktivitas import produk
+    // Mencatat aktivitas import produk.
     public function logProductImport($userId, $ipAddress)
     {
         $this->writeAuditLog(
@@ -163,7 +212,7 @@ class ProductService
         );
     }
 
-    // Menyimpan atribut Ukuran, Warna, dan Berat
+    // Menyimpan atribut Ukuran, Warna, dan Berat.
     private function syncProductAttributes(Product $product, array $data)
     {
         $mapping = [
@@ -196,7 +245,7 @@ class ProductService
         $product->attributes()->sync($syncData);
     }
 
-    // Fungsi pencatatan audit log
+    // Fungsi pencatatan audit log.
     private function writeAuditLog(
         $userId,
         $ipAddress,

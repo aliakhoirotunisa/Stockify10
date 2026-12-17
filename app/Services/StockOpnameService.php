@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Models\StockOpname;
 use App\Repositories\StockOpnameRepository;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\ValidationException;
 
 class StockOpnameService
 {
@@ -34,6 +35,12 @@ class StockOpnameService
         return DB::transaction(function () use ($data, $userId, $ipAddress) {
             $product = $this->stockOpnameRepository
                 ->findProductForUpdate($data['product_id']);
+
+            if (!$product->is_active) {
+                throw ValidationException::withMessages([
+                    'product_id' => 'Produk sudah dinonaktifkan dan tidak dapat digunakan untuk Stock Opname.',
+                ]);
+            }
 
             $systemStock = $product->stock;
             $actualStock = $data['actual_stock'];

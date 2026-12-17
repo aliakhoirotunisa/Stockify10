@@ -32,6 +32,7 @@ class OutgoingServiceTest extends TestCase
             $table->decimal('price', 12, 2)->default(0);
             $table->integer('stock')->default(0);
             $table->integer('minimum_stock')->default(5);
+            $table->boolean('is_active')->default(true);
             $table->timestamps();
         });
 
@@ -156,7 +157,7 @@ class OutgoingServiceTest extends TestCase
 
         $this->expectException(\RuntimeException::class);
         $this->expectExceptionMessage(
-            'Stok tidak mencukupi untuk mengonfirmasi barang keluar.'
+            'Stok produk tidak mencukupi untuk transaksi barang keluar.'
         );
 
         $this->outgoingService->confirmOutgoing(
@@ -175,6 +176,7 @@ class OutgoingServiceTest extends TestCase
             'price' => 10000,
             'stock' => 8,
             'minimum_stock' => 1,
+            'is_active' => true,
         ]);
 
         $outgoing = new Outgoing([
@@ -191,12 +193,6 @@ class OutgoingServiceTest extends TestCase
             ->shouldReceive('create')
             ->once()
             ->andReturn($outgoing);
-
-        $this->outgoingRepository
-            ->shouldReceive('getProductById')
-            ->once()
-            ->with($product->id)
-            ->andReturn($product);
 
         $this->auditLogService
             ->shouldReceive('createLog')
@@ -227,6 +223,7 @@ class OutgoingServiceTest extends TestCase
             'price' => 10000,
             'stock' => 8,
             'minimum_stock' => 1,
+            'is_active' => true,
         ]);
 
         $outgoing = Outgoing::create([
@@ -273,6 +270,7 @@ class OutgoingServiceTest extends TestCase
             'price' => 10000,
             'stock' => 5,
             'minimum_stock' => 1,
+            'is_active' => true,
         ]);
 
         $outgoing = Outgoing::create([

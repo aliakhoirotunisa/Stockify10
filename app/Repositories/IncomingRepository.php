@@ -17,12 +17,16 @@ class IncomingRepository
 
     public function getProducts()
     {
-        return Product::all();
+        return Product::where('is_active', true)
+            ->orderBy('name')
+            ->get();
     }
 
     public function getSuppliers()
     {
-        return Supplier::all();
+        return Supplier::where('is_active', true)
+            ->orderBy('name')
+            ->get();
     }
 
     public function create(array $data)

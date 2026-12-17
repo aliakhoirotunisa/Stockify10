@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -37,9 +38,7 @@
             letter-spacing: -1px;
         }
 
-        .brand span {
-            color: #42c4d8;
-        }
+        .brand span { color: #42c4d8; }
 
         .brand-subtitle {
             font-size: 10px;
@@ -166,9 +165,7 @@
             border: 1px solid #edf2f7;
         }
 
-        .card-heading {
-            margin-bottom: 22px;
-        }
+        .card-heading { margin-bottom: 22px; }
 
         .card-heading h2 {
             font-size: 19px;
@@ -210,9 +207,7 @@
             color: #344e63;
         }
 
-        input,
-        select,
-        textarea {
+        input, select, textarea {
             width: 100%;
             padding: 13px 14px;
             border: 1px solid #dce6ee;
@@ -224,9 +219,7 @@
             transition: .2s;
         }
 
-        input:focus,
-        select:focus,
-        textarea:focus {
+        input:focus, select:focus, textarea:focus {
             border-color: #19758c;
             box-shadow: 0 0 0 3px rgba(25,117,140,.10);
             background: white;
@@ -237,9 +230,7 @@
             min-height: 100px;
         }
 
-        .full {
-            grid-column: 1 / -1;
-        }
+        .full { grid-column: 1 / -1; }
 
         .submit-btn {
             display: inline-flex;
@@ -254,12 +245,6 @@
             font-size: 13px;
             font-weight: 700;
             cursor: pointer;
-            transition: .2s;
-        }
-
-        .submit-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 15px rgba(25,117,140,.22);
         }
 
         .success {
@@ -280,9 +265,7 @@
             font-size: 13px;
         }
 
-        .table-wrap {
-            overflow-x: auto;
-        }
+        .table-wrap { overflow-x: auto; }
 
         table {
             width: 100%;
@@ -307,9 +290,7 @@
             vertical-align: middle;
         }
 
-        tbody tr:hover {
-            background: #f9fcfd;
-        }
+        tbody tr:hover { background: #f9fcfd; }
 
         .product-name {
             color: #183b56;
@@ -345,8 +326,7 @@
             color: #237448;
         }
 
-        .confirm-btn {
-            background: #19758c;
+        .confirm-btn, .delete-btn {
             color: white;
             border: none;
             padding: 8px 12px;
@@ -357,24 +337,8 @@
             margin-bottom: 5px;
         }
 
-        .confirm-btn:hover {
-            background: #12586b;
-        }
-
-        .delete-btn {
-            background: #dc3545;
-            color: white;
-            border: none;
-            padding: 8px 13px;
-            border-radius: 8px;
-            cursor: pointer;
-            font-size: 11px;
-            font-weight: 700;
-        }
-
-        .delete-btn:hover {
-            background: #b92535;
-        }
+        .confirm-btn { background: #19758c; }
+        .delete-btn { background: #dc3545; }
 
         .empty {
             text-align: center;
@@ -388,10 +352,10 @@
             line-height: 1.6;
         }
 
+        .action-form { margin-bottom: 5px; }
+
         @media(max-width: 950px) {
-            .stats {
-                grid-template-columns: 1fr 1fr;
-            }
+            .stats { grid-template-columns: 1fr 1fr; }
         }
 
         @media(max-width: 700px) {
@@ -401,23 +365,16 @@
                 height: auto;
             }
 
-            .brand-subtitle {
-                margin-bottom: 15px;
-            }
+            .brand-subtitle { margin-bottom: 15px; }
 
             .main {
                 margin-left: 0;
                 padding: 20px;
             }
 
-            .stats,
-            .form-grid {
-                grid-template-columns: 1fr;
-            }
+            .stats, .form-grid { grid-template-columns: 1fr; }
 
-            .full {
-                grid-column: auto;
-            }
+            .full { grid-column: auto; }
 
             .topbar {
                 align-items: flex-start;
@@ -470,14 +427,12 @@
         <div class="top-badge">✦ Sistem Persediaan Stockify</div>
     </div>
 
-    {{-- Notifikasi berhasil --}}
     @if(session('success'))
         <div class="success">
             ✓ {{ session('success') }}
         </div>
     @endif
 
-    {{-- Notifikasi kesalahan --}}
     @if($errors->any())
         <div class="error">
             <strong>Periksa kembali:</strong>
@@ -489,15 +444,11 @@
         </div>
     @endif
 
-    {{-- Statistik barang keluar --}}
     <section class="stats">
-
         <div class="stat-card">
             <div class="stat-icon">📦</div>
             <div class="stat-title">Total Transaksi Keluar</div>
-            <div class="stat-value">
-                {{ $outgoings->count() }}
-            </div>
+            <div class="stat-value">{{ $outgoings->count() }}</div>
         </div>
 
         <div class="stat-card">
@@ -515,42 +466,34 @@
                 {{ $outgoings->where('confirmation_status', 'pending')->count() }}
             </div>
         </div>
-
     </section>
 
-    {{-- Form tambah hanya untuk Manager dan Staff --}}
+    {{-- Form tambah untuk Manager dan Staff --}}
     @if(in_array(auth()->user()->role, ['manager', 'staff']))
 
         <section class="card">
-
             <div class="card-heading">
                 <h2>＋ Tambah Barang Keluar</h2>
-                <p>
-                    Masukkan informasi barang yang akan dikeluarkan dari gudang.
-                </p>
+                <p>Masukkan informasi barang yang akan dikeluarkan dari gudang.</p>
             </div>
 
             <div class="info">
-                ℹ️ Transaksi yang dicatat akan menunggu konfirmasi Staff.
-                Stok produk baru berkurang setelah transaksi dikonfirmasi.
+                ℹ️ Transaksi menunggu konfirmasi Staff.
+                Stok berkurang setelah transaksi dikonfirmasi.
             </div>
 
-            <form action="{{ url('/outgoings') }}" method="POST">
+            <form action="{{ route('outgoings.store') }}" method="POST">
                 @csrf
 
                 <div class="form-grid">
 
                     <div class="field">
                         <label>Nama Produk</label>
-
                         <select name="product_id" required>
                             <option value="">Pilih Produk</option>
-
                             @foreach($products as $product)
-                                <option
-                                    value="{{ $product->id }}"
-                                    {{ old('product_id') == $product->id ? 'selected' : '' }}
-                                >
+                                <option value="{{ $product->id }}"
+                                    {{ old('product_id') == $product->id ? 'selected' : '' }}>
                                     {{ $product->name }} — Stok: {{ $product->stock }}
                                 </option>
                             @endforeach
@@ -559,46 +502,26 @@
 
                     <div class="field">
                         <label>Jumlah Barang Keluar</label>
-
-                        <input
-                            type="number"
-                            name="quantity"
-                            min="1"
-                            value="{{ old('quantity') }}"
-                            placeholder="Contoh: 5"
-                            required
-                        >
+                        <input type="number" name="quantity" min="1"
+                            value="{{ old('quantity') }}" placeholder="Contoh: 5" required>
                     </div>
 
                     <div class="field">
                         <label>Tanggal Barang Keluar</label>
-
-                        <input
-                            type="date"
-                            name="outgoing_date"
-                            value="{{ old('outgoing_date', date('Y-m-d')) }}"
-                            required
-                        >
+                        <input type="date" name="outgoing_date"
+                            value="{{ old('outgoing_date', date('Y-m-d')) }}" required>
                     </div>
 
                     <div class="field">
                         <label>Nama Penerima</label>
-
-                        <input
-                            type="text"
-                            name="recipient"
-                            value="{{ old('recipient') }}"
-                            placeholder="Contoh: Andi"
-                        >
+                        <input type="text" name="recipient"
+                            value="{{ old('recipient') }}" placeholder="Contoh: Andi">
                     </div>
 
                     <div class="field full">
                         <label>Keterangan</label>
-
-                        <textarea
-                            name="description"
-                            placeholder="Tambahkan keterangan jika diperlukan..."
-                        >{{ old('description') }}</textarea>
+                        <textarea name="description"
+                            placeholder="Tambahkan keterangan jika diperlukan...">{{ old('description') }}</textarea>
                     </div>
 
                     <div class="field full">
@@ -609,7 +532,6 @@
 
                 </div>
             </form>
-
         </section>
 
     @else
@@ -628,19 +550,14 @@
 
     @endif
 
-    {{-- Riwayat transaksi dapat dilihat semua role --}}
     <section class="card">
-
         <div class="card-heading">
             <h2>Riwayat Barang Keluar</h2>
-            <p>
-                Daftar transaksi dan status konfirmasi pengeluaran barang.
-            </p>
+            <p>Daftar transaksi dan status konfirmasi pengeluaran barang.</p>
         </div>
 
         <div class="table-wrap">
             <table>
-
                 <thead>
                     <tr>
                         <th>NO</th>
@@ -656,9 +573,7 @@
                 </thead>
 
                 <tbody>
-
                     @forelse($outgoings as $outgoing)
-
                         <tr>
                             <td>{{ $loop->iteration }}</td>
 
@@ -678,34 +593,21 @@
                                     : '-' }}
                             </td>
 
-                            <td>
-                                {{ $outgoing->recipient ?? '-' }}
-                            </td>
+                            <td>{{ $outgoing->recipient ?? '-' }}</td>
+                            <td>{{ $outgoing->description ?? '-' }}</td>
 
-                            <td>
-                                {{ $outgoing->description ?? '-' }}
-                            </td>
-
-                            {{-- Status transaksi --}}
                             <td>
                                 @if($outgoing->confirmation_status === 'confirmed')
-                                    <span class="status confirmed">
-                                        ✓ Terkonfirmasi
-                                    </span>
+                                    <span class="status confirmed">✓ Terkonfirmasi</span>
                                 @else
-                                    <span class="status pending">
-                                        ⏳ Menunggu
-                                    </span>
+                                    <span class="status pending">⏳ Menunggu</span>
                                 @endif
                             </td>
 
-                            {{-- Informasi petugas konfirmasi --}}
                             <td>
                                 @if($outgoing->confirmation_status === 'confirmed')
-
                                     @if($outgoing->confirmer)
                                         {{ $outgoing->confirmer->name }}
-
                                         <div class="muted">
                                             {{ $outgoing->confirmed_at
                                                 ? $outgoing->confirmed_at->format('d-m-Y H:i')
@@ -716,54 +618,37 @@
                                             Petugas tidak tercatat (transaksi lama)
                                         </span>
                                     @endif
-
                                 @else
-
-                                    <span class="muted">
-                                        Belum dikonfirmasi
-                                    </span>
-
+                                    <span class="muted">Belum dikonfirmasi</span>
                                 @endif
                             </td>
 
-                            {{-- Tombol aksi --}}
                             <td>
-
                                 {{-- Konfirmasi hanya untuk Staff --}}
-                                @if(auth()->user()->role === 'staff')
+                                @if(auth()->user()->role === 'staff'
+                                    && $outgoing->confirmation_status === 'pending')
 
-                                    @if($outgoing->confirmation_status === 'pending')
+                                    <form class="action-form"
+                                        action="{{ route('outgoings.confirm', $outgoing->id) }}"
+                                        method="POST"
+                                        onsubmit="return confirm('Konfirmasi penyiapan barang keluar ini? Stok akan berkurang.');">
+                                        @csrf
 
-                                        <form
-                                            action="{{ route('outgoings.confirm', $outgoing->id) }}"
-                                            method="POST"
-                                            onsubmit="return confirm('Konfirmasi penyiapan barang keluar ini? Stok akan berkurang.');"
-                                        >
-                                            @csrf
+                                        <button type="submit" class="confirm-btn">
+                                            ✓ Konfirmasi
+                                        </button>
+                                    </form>
 
-                                            <button type="submit" class="confirm-btn">
-                                                ✓ Konfirmasi
-                                            </button>
-                                        </form>
-
-                                    @else
-
-                                        <span class="muted">
-                                            Sudah selesai
-                                        </span>
-
-                                    @endif
-
+                                @elseif(auth()->user()->role === 'staff')
+                                    <span class="muted">Sudah selesai</span>
                                 @endif
 
                                 {{-- Hapus hanya untuk Manager --}}
                                 @if(auth()->user()->role === 'manager')
-
-                                    <form
+                                    <form class="action-form"
                                         action="{{ route('outgoings.destroy', $outgoing->id) }}"
                                         method="POST"
-                                        onsubmit="return confirm('Yakin ingin menghapus transaksi ini?');"
-                                    >
+                                        onsubmit="return confirm('Yakin ingin menghapus transaksi ini?');">
                                         @csrf
                                         @method('DELETE')
 
@@ -771,26 +656,19 @@
                                             Hapus
                                         </button>
                                     </form>
-
                                 @endif
-
                             </td>
                         </tr>
-
                     @empty
-
                         <tr>
                             <td colspan="9" class="empty">
                                 Belum ada transaksi barang keluar.
                             </td>
                         </tr>
-
                     @endforelse
-
                 </tbody>
             </table>
         </div>
-
     </section>
 
 </main>

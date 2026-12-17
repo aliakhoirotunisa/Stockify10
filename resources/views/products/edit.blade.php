@@ -94,6 +94,65 @@
             margin-bottom: 20px;
         }
 
+        .image-section {
+            margin-top: 25px;
+            padding: 20px;
+            background: #f8fafc;
+            border: 1px solid #dbe5ee;
+            border-radius: 12px;
+        }
+
+        .image-section h3 {
+            margin-top: 0;
+            color: #102a43;
+        }
+
+        .image-preview {
+            width: 180px;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 10px;
+            border: 1px solid #d5e0e9;
+            margin-top: 10px;
+            background: #e2e8f0;
+        }
+
+        .help-text {
+            display: block;
+            margin-top: 8px;
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        .remove-image-option {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 18px;
+            padding: 13px;
+            background: #fff1f2;
+            border: 1px solid #fecdd3;
+            border-radius: 8px;
+        }
+
+        .remove-image-option input {
+            width: auto;
+            margin: 0;
+            cursor: pointer;
+        }
+
+        .remove-image-option label {
+            margin: 0;
+            color: #be123c;
+            cursor: pointer;
+        }
+
+        .remove-help {
+            margin: 7px 0 0;
+            color: #64748b;
+            font-size: 13px;
+        }
+
         @media (max-width: 600px) {
             .form-grid {
                 grid-template-columns: 1fr;
@@ -121,7 +180,10 @@
         </div>
     @endif
 
-    <form action="{{ url('/products/' . $product->id) }}" method="POST">
+    <form action="{{ url('/products/' . $product->id) }}"
+          method="POST"
+          enctype="multipart/form-data">
+
         @csrf
         @method('PUT')
 
@@ -189,12 +251,126 @@
             </div>
         </div>
 
+        <!-- Foto Produk -->
+        <div class="image-section">
+            <h3>Foto Produk</h3>
+
+            <label>Foto Saat Ini</label>
+
+            @if ($product->image)
+                <img
+                    id="imagePreview"
+                    class="image-preview"
+                    src="{{ asset('storage/' . $product->image) }}"
+                    alt="Foto {{ $product->name }}">
+
+                <!-- Checkbox Hapus Foto -->
+                <div class="remove-image-option">
+                    <input
+                        type="checkbox"
+                        name="remove_image"
+                        id="removeImage"
+                        value="1">
+
+                    <label for="removeImage">
+                        Hapus foto saat ini
+                    </label>
+                </div>
+
+                <p class="remove-help">
+                    Centang jika ingin menghapus foto produk.
+                </p>
+            @else
+                <img
+                    id="imagePreview"
+                    class="image-preview"
+                    src=""
+                    alt="Pratinjau foto produk"
+                    style="display: none;">
+
+                <p id="noImageText">
+                    Produk ini belum memiliki foto.
+                </p>
+            @endif
+
+            <div style="margin-top: 20px;">
+                <label for="productImage">Pilih Foto Baru</label>
+
+                <input
+                    type="file"
+                    name="image"
+                    id="productImage"
+                    accept=".jpg,.jpeg,.png,.webp">
+
+                <small class="help-text">
+                    Format JPG, JPEG, PNG, atau WEBP. Maksimal 2 MB.
+                    Kosongkan jika tidak ingin mengganti foto.
+                </small>
+            </div>
+        </div>
+
         <div class="actions">
             <button type="submit">Simpan Perubahan</button>
             <a href="/products" class="back">Kembali</a>
         </div>
     </form>
 </div>
+
+<script>
+    const imageInput = document.getElementById('productImage');
+    const imagePreview = document.getElementById('imagePreview');
+    const noImageText = document.getElementById('noImageText');
+    const removeImage = document.getElementById('removeImage');
+
+    imageInput.addEventListener('change', function () {
+        const file = this.files[0];
+
+        if (!file) {
+            return;
+        }
+
+        const allowedTypes = [
+            'image/jpeg',
+            'image/png',
+            'image/webp'
+        ];
+
+        if (!allowedTypes.includes(file.type)) {
+            alert('Format foto harus JPG, JPEG, PNG, atau WEBP.');
+            this.value = '';
+            return;
+        }
+
+        if (file.size > 2 * 1024 * 1024) {
+            alert('Ukuran foto maksimal 2 MB.');
+            this.value = '';
+            return;
+        }
+
+        // Jika memilih foto baru, batalkan pilihan hapus foto
+        if (removeImage) {
+            removeImage.checked = false;
+        }
+
+        imagePreview.src = URL.createObjectURL(file);
+        imagePreview.style.display = 'block';
+
+        if (noImageText) {
+            noImageText.style.display = 'none';
+        }
+    });
+
+    // Jika checkbox hapus dicentang, kosongkan preview
+    if (removeImage) {
+        removeImage.addEventListener('change', function () {
+            if (this.checked && !imageInput.files.length) {
+                imagePreview.style.display = 'none';
+            } else if (!this.checked && !imageInput.files.length) {
+                imagePreview.style.display = 'block';
+            }
+        });
+    }
+</script>
 
 </body>
 </html>

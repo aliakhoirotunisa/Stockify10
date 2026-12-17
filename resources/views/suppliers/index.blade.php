@@ -333,7 +333,7 @@
 
         table {
             width: 100%;
-            min-width: 850px;
+            min-width: 1000px;
             border-collapse: collapse;
         }
 
@@ -381,7 +381,26 @@
             font-weight: 700;
         }
 
-        .edit-btn, .delete-btn {
+        .status {
+            display: inline-block;
+            padding: 7px 11px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 800;
+            white-space: nowrap;
+        }
+
+        .status-active {
+            background: #e5f7ed;
+            color: #237448;
+        }
+
+        .status-inactive {
+            background: #fff0f0;
+            color: #bd3838;
+        }
+
+        .edit-btn, .action-btn {
             display: inline-block;
             padding: 9px 12px;
             border: none;
@@ -400,12 +419,22 @@
 
         .edit-btn:hover { background: #164e63; }
 
-        .delete-btn {
-            margin-left: 4px;
+        .deactivate-btn {
             background: #dc5656;
         }
 
-        .delete-btn:hover { background: #c53f3f; }
+        .deactivate-btn:hover { background: #c53f3f; }
+
+        .activate-btn {
+            background: #237448;
+        }
+
+        .activate-btn:hover { background: #185d38; }
+
+        .action-form {
+            display: inline-block;
+            margin: 3px 0;
+        }
 
         .view-only {
             color: #8294a5;
@@ -520,6 +549,8 @@
 
         @php
             $totalSuppliers = $suppliers->count();
+            $totalActiveSuppliers = $suppliers->where('is_active', true)->count();
+            $totalInactiveSuppliers = $suppliers->where('is_active', false)->count();
 
             $totalCompanies = $suppliers
                 ->whereNotNull('company')
@@ -550,6 +581,18 @@
                 <div class="stat-icon">🤝</div>
                 <p>Total Supplier</p>
                 <h2>{{ $totalSuppliers }}</h2>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">✓</div>
+                <p>Supplier Aktif</p>
+                <h2>{{ $totalActiveSuppliers }}</h2>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">⏸</div>
+                <p>Supplier Nonaktif</p>
+                <h2>{{ $totalInactiveSuppliers }}</h2>
             </div>
 
             <div class="stat-card">
@@ -646,7 +689,8 @@
                 <div>
                     <h2>Daftar Supplier</h2>
                     <p>
-                        Informasi pemasok yang sudah tersimpan dalam sistem Stockify.
+                        Supplier aktif dan nonaktif tetap ditampilkan agar
+                        riwayat data dan transaksi tetap terjaga.
                     </p>
                 </div>
             </div>
@@ -660,6 +704,7 @@
                             <th>Perusahaan</th>
                             <th>Telepon</th>
                             <th>Email</th>
+                            <th>Status</th>
                             <th>Aksi</th>
                         </tr>
                     </thead>
@@ -684,28 +729,55 @@
                                 <td>{{ $supplier->email ?: '-' }}</td>
 
                                 <td>
-                                    {{-- Edit dan hapus hanya untuk Admin --}}
+                                    @if($supplier->is_active)
+                                        <span class="status status-active">
+                                            Aktif
+                                        </span>
+                                    @else
+                                        <span class="status status-inactive">
+                                            Nonaktif
+                                        </span>
+                                    @endif
+                                </td>
+
+                                <td>
                                     @if(auth()->user()->role === 'admin')
                                         <a
                                             class="edit-btn"
-                                            href="{{ url('/suppliers/' . $supplier->id . '/edit') }}"
+                                            href="{{ route('suppliers.edit', $supplier->id) }}"
                                         >
                                             Edit
                                         </a>
 
-                                        <form
-                                            action="{{ url('/suppliers/' . $supplier->id) }}"
-                                            method="POST"
-                                            style="display:inline;"
-                                            onsubmit="return confirm('Yakin ingin menghapus supplier ini?')"
-                                        >
-                                            @csrf
-                                            @method('DELETE')
+                                        @if($supplier->is_active)
+                                            <form
+                                                action="{{ route('suppliers.deactivate', $supplier->id) }}"
+                                                method="POST"
+                                                class="action-form"
+                                                onsubmit="return confirm('Nonaktifkan supplier ini? Riwayat transaksi tetap tersimpan.')"
+                                            >
+                                                @csrf
+                                                @method('PATCH')
 
-                                            <button type="submit" class="delete-btn">
-                                                Hapus
-                                            </button>
-                                        </form>
+                                                <button type="submit" class="action-btn deactivate-btn">
+                                                    Nonaktifkan
+                                                </button>
+                                            </form>
+                                        @else
+                                            <form
+                                                action="{{ route('suppliers.activate', $supplier->id) }}"
+                                                method="POST"
+                                                class="action-form"
+                                                onsubmit="return confirm('Aktifkan kembali supplier ini?')"
+                                            >
+                                                @csrf
+                                                @method('PATCH')
+
+                                                <button type="submit" class="action-btn activate-btn">
+                                                    Aktifkan
+                                                </button>
+                                            </form>
+                                        @endif
                                     @else
                                         <span class="view-only">Hanya melihat</span>
                                     @endif
@@ -713,11 +785,11 @@
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="6" class="empty">
-                                    <div style="font-size:30px;">ðŸ¤</div>
-<strong>Belum ada data supplier</strong>
-<br>
-Silakan hubungi Admin jika perlu menambahkan supplier.
+                                <td colspan="7" class="empty">
+                                    <div style="font-size:30px;">🤝</div>
+                                    <strong>Belum ada data supplier</strong>
+                                    <br>
+                                    Silakan hubungi Admin jika perlu menambahkan supplier.
                                 </td>
                             </tr>
                         @endforelse

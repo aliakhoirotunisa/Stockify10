@@ -8,6 +8,7 @@ use App\Models\StockOpname;
 use App\Services\StockOpnameService;
 use App\Services\AuditLogService;
 use App\Repositories\StockOpnameRepository;
+use Illuminate\Validation\ValidationException;
 
 class StockOpnameServiceTest extends TestCase
 {
@@ -21,9 +22,6 @@ class StockOpnameServiceTest extends TestCase
         );
     }
 
-    /**
-     * Menguji pengambilan seluruh data stock opname.
-     */
     public function test_it_returns_all_opnames_from_repository(): void
     {
         $expectedOpnames = collect([
@@ -45,9 +43,6 @@ class StockOpnameServiceTest extends TestCase
         $this->assertCount(2, $result);
     }
 
-    /**
-     * Menguji pengambilan daftar produk.
-     */
     public function test_it_returns_products_from_repository(): void
     {
         $expectedProducts = collect([
@@ -69,9 +64,6 @@ class StockOpnameServiceTest extends TestCase
         $this->assertCount(2, $result);
     }
 
-    /**
-     * Menguji pembuatan stock opname dan pencatatan audit log.
-     */
     public function test_it_creates_opname_updates_product_stock_and_records_audit_log(): void
     {
         $data = [
@@ -88,6 +80,7 @@ class StockOpnameServiceTest extends TestCase
         $product->id = 1;
         $product->name = 'Produk Uji';
         $product->stock = 10;
+        $product->is_active = true;
 
         $opname = new StockOpname();
         $opname->id = 99;
@@ -143,10 +136,6 @@ class StockOpnameServiceTest extends TestCase
         $this->assertSame($opname, $result);
     }
 
-    /**
-     * Menguji Stock Opname ketika stok aktual lebih sedikit
-     * daripada stok sistem.
-     */
     public function test_it_handles_negative_stock_difference(): void
     {
         $data = [
@@ -163,6 +152,7 @@ class StockOpnameServiceTest extends TestCase
         $product->id = 1;
         $product->name = 'Produk Uji';
         $product->stock = 20;
+        $product->is_active = true;
 
         $opname = new StockOpname();
         $opname->id = 100;
@@ -204,5 +194,60 @@ class StockOpnameServiceTest extends TestCase
         );
 
         $this->assertSame($opname, $result);
+    }
+
+    public function test_it_rejects_stock_opname_for_inactive_product(): void
+    {
+        $data = [
+            'product_id' => 1,
+            'actual_stock' => 15,
+            'opname_date' => '2026-12-12',
+            'description' => 'Pengujian produk nonaktif',
+        ];
+
+        $product = new Product();
+        $product->id = 1;
+        $product->name = 'Produk Nonaktif';
+        $product->stock = 10;
+        $product->is_active = false;
+
+        $repository = $this->createMock(StockOpnameRepository::class);
+        $auditLogService = $this->createMock(AuditLogService::class);
+
+        $repository->expects($this->once())
+            ->method('findProductForUpdate')
+            ->with(1)
+            ->willReturn($product);
+
+        $repository->expects($this->never())
+            ->method('create');
+
+        $auditLogService->expects($this->never())
+            ->method('createLog');
+
+        $service = $this->createStockOpnameService(
+            $repository,
+            $auditLogService
+        );
+
+        try {
+            $service->createOpname(
+                $data,
+                1,
+                '127.0.0.1'
+            );
+
+            $this->fail('Produk nonaktif seharusnya ditolak.');
+        } catch (ValidationException $exception) {
+            $this->assertArrayHasKey(
+                'product_id',
+                $exception->errors()
+            );
+
+            $this->assertSame(
+                'Produk sudah dinonaktifkan dan tidak dapat digunakan untuk Stock Opname.',
+                $exception->errors()['product_id'][0]
+            );
+        }
     }
 }

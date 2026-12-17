@@ -1,3 +1,4 @@
+
 <?php
 
 use Illuminate\Support\Str;
@@ -208,7 +209,6 @@ Route::post('/login', function (
 
 Route::middleware(['auth', 'active'])->group(function () {
 
-
     /*
     |--------------------------------------------------------------------------
     | DASHBOARD - SEMUA ROLE
@@ -225,6 +225,7 @@ Route::middleware(['auth', 'active'])->group(function () {
     |--------------------------------------------------------------------------
     */
 
+    // Semua role dapat melihat dan mengekspor produk.
     Route::middleware('role:admin,manager,staff')->group(function () {
 
         Route::get('/products', [ProductController::class, 'index'])
@@ -233,8 +234,12 @@ Route::middleware(['auth', 'active'])->group(function () {
         Route::get('/products/export', [ProductController::class, 'export'])
             ->name('products.export');
 
+        Route::get('/products/export-csv', [ProductController::class, 'exportCsv'])
+            ->name('products.export.csv');
+
     });
 
+    // Khusus Manager dapat mengelola produk.
     Route::middleware('role:manager')->group(function () {
 
         Route::get('/products/create', function () {
@@ -255,8 +260,17 @@ Route::middleware(['auth', 'active'])->group(function () {
 
         Route::patch('/products/{product}', [ProductController::class, 'update']);
 
-        Route::delete('/products/{product}', [ProductController::class, 'destroy'])
-            ->name('products.destroy');
+        // Menonaktifkan produk tanpa menghapus riwayat transaksi.
+        Route::patch(
+            '/products/{product}/deactivate',
+            [ProductController::class, 'deactivate']
+        )->name('products.deactivate');
+
+        // Mengaktifkan kembali produk.
+        Route::patch(
+            '/products/{product}/activate',
+            [ProductController::class, 'activate']
+        )->name('products.activate');
 
     });
 
@@ -274,27 +288,34 @@ Route::middleware(['auth', 'active'])->group(function () {
 
     });
 
-    Route::middleware('role:admin')->group(function () {
+// Khusus Admin dapat mengelola supplier.
+Route::middleware('role:admin')->group(function () {
 
-        Route::get('/suppliers/create', function () {
-            return redirect()->route('suppliers.index');
-        })->name('suppliers.create');
+    Route::get('/suppliers/create', function () {
+        return redirect()->route('suppliers.index');
+    })->name('suppliers.create');
 
-        Route::post('/suppliers', [SupplierController::class, 'store'])
-            ->name('suppliers.store');
+    Route::post('/suppliers', [SupplierController::class, 'store'])
+        ->name('suppliers.store');
 
-        Route::get('/suppliers/{supplier}/edit', [SupplierController::class, 'edit'])
-            ->name('suppliers.edit');
+    Route::get('/suppliers/{supplier}/edit', [SupplierController::class, 'edit'])
+        ->name('suppliers.edit');
 
-        Route::put('/suppliers/{supplier}', [SupplierController::class, 'update'])
-            ->name('suppliers.update');
+    Route::put('/suppliers/{supplier}', [SupplierController::class, 'update'])
+        ->name('suppliers.update');
 
-        Route::patch('/suppliers/{supplier}', [SupplierController::class, 'update']);
+    Route::patch('/suppliers/{supplier}', [SupplierController::class, 'update']);
 
-        Route::delete('/suppliers/{supplier}', [SupplierController::class, 'destroy'])
-            ->name('suppliers.destroy');
+    // Menonaktifkan supplier tanpa menghapus riwayat transaksi.
+    Route::patch('/suppliers/{supplier}/deactivate', [SupplierController::class, 'deactivate'])
+        ->name('suppliers.deactivate');
 
-    });
+    // Mengaktifkan kembali supplier.
+    Route::patch('/suppliers/{supplier}/activate', [SupplierController::class, 'activate'])
+        ->name('suppliers.activate');
+
+});
+
 
 
     /*
@@ -324,6 +345,14 @@ Route::middleware(['auth', 'active'])->group(function () {
 
     });
 
+    // Khusus Manager dapat menghapus transaksi barang masuk.
+    Route::middleware('role:manager')->group(function () {
+
+        Route::delete('/incomings/{incoming}', [IncomingController::class, 'destroy'])
+            ->name('incomings.destroy');
+
+    });
+
 
     /*
     |--------------------------------------------------------------------------
@@ -331,6 +360,7 @@ Route::middleware(['auth', 'active'])->group(function () {
     |--------------------------------------------------------------------------
     */
 
+    // Semua role dapat melihat daftar barang keluar.
     Route::middleware('role:admin,manager,staff')->group(function () {
 
         Route::get('/outgoings', [OutgoingController::class, 'index'])
@@ -338,6 +368,7 @@ Route::middleware(['auth', 'active'])->group(function () {
 
     });
 
+    // Manager dan Staff dapat membuat transaksi barang keluar.
     Route::middleware('role:manager,staff')->group(function () {
 
         Route::post('/outgoings', [OutgoingController::class, 'store'])
@@ -345,10 +376,19 @@ Route::middleware(['auth', 'active'])->group(function () {
 
     });
 
+    // Staff bertugas mengonfirmasi transaksi barang keluar.
     Route::middleware('role:staff')->group(function () {
 
         Route::post('/outgoings/{outgoing}/confirm', [OutgoingController::class, 'confirm'])
             ->name('outgoings.confirm');
+
+    });
+
+    // Khusus Manager dapat menghapus transaksi barang keluar.
+    Route::middleware('role:manager')->group(function () {
+
+        Route::delete('/outgoings/{outgoing}', [OutgoingController::class, 'destroy'])
+            ->name('outgoings.destroy');
 
     });
 

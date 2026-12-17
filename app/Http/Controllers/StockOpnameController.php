@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 use App\Services\StockOpnameService;
 
 class StockOpnameController extends Controller
@@ -27,10 +28,16 @@ class StockOpnameController extends Controller
     public function store(Request $request)
     {
         $validated = $request->validate([
-            'product_id' => 'required|exists:products,id',
+            'product_id' => [
+                'required',
+                Rule::exists('products', 'id')
+                    ->where('is_active', true),
+            ],
             'actual_stock' => 'required|integer|min:0',
             'opname_date' => 'required|date',
             'description' => 'nullable|string',
+        ], [
+            'product_id.exists' => 'Produk tidak ditemukan atau sudah dinonaktifkan.',
         ]);
 
         $this->stockOpnameService->createOpname(

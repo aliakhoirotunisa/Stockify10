@@ -63,15 +63,20 @@ class SupplierServiceTest extends TestCase
     public function test_it_creates_supplier_and_records_audit_log()
     {
         $data = ['name' => 'Supplier Baru'];
+        $expectedData = [
+            'name' => 'Supplier Baru',
+            'is_active' => true,
+        ];
+
         $userId = 1;
         $ipAddress = '127.0.0.1';
 
-        $supplier = new Supplier($data);
+        $supplier = new Supplier($expectedData);
         $supplier->id = 10;
 
         $this->supplierRepository
             ->shouldReceive('create')
-            ->with($data)
+            ->with($expectedData)
             ->once()
             ->andReturn($supplier);
 
@@ -94,6 +99,7 @@ class SupplierServiceTest extends TestCase
         );
 
         $this->assertSame($supplier, $result);
+        $this->assertTrue($result->is_active);
     }
 
     public function test_it_updates_supplier_and_records_audit_log()
@@ -108,8 +114,7 @@ class SupplierServiceTest extends TestCase
         $this->supplierRepository
             ->shouldReceive('update')
             ->with($supplier, $data)
-            ->once()
-            ->andReturn($supplier);
+            ->once();
 
         $this->auditLogService
             ->shouldReceive('createLog')
@@ -133,17 +138,20 @@ class SupplierServiceTest extends TestCase
         $this->assertSame($supplier, $result);
     }
 
-    public function test_it_deletes_supplier_and_records_audit_log()
+    public function test_it_deactivates_supplier_and_records_audit_log()
     {
-        $supplier = new Supplier(['name' => 'Supplier Uji']);
+        $supplier = new Supplier([
+            'name' => 'Supplier Uji',
+            'is_active' => true,
+        ]);
         $supplier->id = 7;
 
         $userId = 1;
         $ipAddress = '127.0.0.1';
 
         $this->supplierRepository
-            ->shouldReceive('delete')
-            ->with($supplier)
+            ->shouldReceive('update')
+            ->with($supplier, ['is_active' => false])
             ->once();
 
         $this->auditLogService
@@ -151,20 +159,103 @@ class SupplierServiceTest extends TestCase
             ->once()
             ->with([
                 'user_id' => $userId,
-                'action' => 'Hapus Supplier',
-                'description' => 'Menghapus supplier: Supplier Uji',
+                'action' => 'Nonaktifkan Supplier',
+                'description' => 'Menonaktifkan supplier: Supplier Uji',
                 'auditable_type' => Supplier::class,
                 'auditable_id' => 7,
                 'ip_address' => $ipAddress,
             ]);
 
-        $result = $this->supplierService->deleteSupplier(
+        $result = $this->supplierService->deactivateSupplier(
             $supplier,
             $userId,
             $ipAddress
         );
 
         $this->assertTrue($result);
+    }
+
+    public function test_it_does_not_deactivate_an_already_inactive_supplier()
+    {
+        $supplier = new Supplier([
+            'name' => 'Supplier Uji',
+            'is_active' => false,
+        ]);
+        $supplier->id = 7;
+
+        $this->supplierRepository
+            ->shouldNotReceive('update');
+
+        $this->auditLogService
+            ->shouldNotReceive('createLog');
+
+        $result = $this->supplierService->deactivateSupplier(
+            $supplier,
+            1,
+            '127.0.0.1'
+        );
+
+        $this->assertFalse($result);
+    }
+
+    public function test_it_activates_supplier_and_records_audit_log()
+    {
+        $supplier = new Supplier([
+            'name' => 'Supplier Uji',
+            'is_active' => false,
+        ]);
+        $supplier->id = 7;
+
+        $userId = 1;
+        $ipAddress = '127.0.0.1';
+
+        $this->supplierRepository
+            ->shouldReceive('update')
+            ->with($supplier, ['is_active' => true])
+            ->once();
+
+        $this->auditLogService
+            ->shouldReceive('createLog')
+            ->once()
+            ->with([
+                'user_id' => $userId,
+                'action' => 'Aktifkan Supplier',
+                'description' => 'Mengaktifkan kembali supplier: Supplier Uji',
+                'auditable_type' => Supplier::class,
+                'auditable_id' => 7,
+                'ip_address' => $ipAddress,
+            ]);
+
+        $result = $this->supplierService->activateSupplier(
+            $supplier,
+            $userId,
+            $ipAddress
+        );
+
+        $this->assertTrue($result);
+    }
+
+    public function test_it_does_not_activate_an_already_active_supplier()
+    {
+        $supplier = new Supplier([
+            'name' => 'Supplier Uji',
+            'is_active' => true,
+        ]);
+        $supplier->id = 7;
+
+        $this->supplierRepository
+            ->shouldNotReceive('update');
+
+        $this->auditLogService
+            ->shouldNotReceive('createLog');
+
+        $result = $this->supplierService->activateSupplier(
+            $supplier,
+            1,
+            '127.0.0.1'
+        );
+
+        $this->assertFalse($result);
     }
 
     protected function tearDown(): void

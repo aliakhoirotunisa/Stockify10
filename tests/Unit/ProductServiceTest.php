@@ -29,9 +29,6 @@ class ProductServiceTest extends TestCase
         );
     }
 
-    /**
-     * Menguji pengambilan seluruh produk.
-     */
     public function test_it_returns_all_products_from_repository(): void
     {
         $expectedProducts = collect([
@@ -53,9 +50,6 @@ class ProductServiceTest extends TestCase
         $this->assertCount(2, $result);
     }
 
-    /**
-     * Menguji pengambilan produk berdasarkan ID.
-     */
     public function test_it_returns_product_by_id_from_repository(): void
     {
         $expectedProduct = (object) [
@@ -78,9 +72,6 @@ class ProductServiceTest extends TestCase
         $this->assertEquals(1, $result->id);
     }
 
-    /**
-     * Menguji pengambilan seluruh kategori.
-     */
     public function test_it_returns_all_categories_from_category_service(): void
     {
         $expectedCategories = collect([
@@ -105,9 +96,6 @@ class ProductServiceTest extends TestCase
         $this->assertCount(2, $result);
     }
 
-    /**
-     * Menguji proses tambah produk dan pencatatan audit log.
-     */
     public function test_it_creates_product_and_records_audit_log(): void
     {
         $data = [
@@ -169,6 +157,8 @@ class ProductServiceTest extends TestCase
                 'price' => 10000,
                 'stock' => 5,
                 'minimum_stock' => 1,
+                'image' => null,
+                'is_active' => true,
             ])
             ->willReturn($product);
 
@@ -215,9 +205,6 @@ class ProductServiceTest extends TestCase
         $this->assertEquals('Produk Tes Baru', $result->name);
     }
 
-    /**
-     * Menguji proses edit produk dan pencatatan audit log.
-     */
     public function test_it_updates_product_and_records_audit_log(): void
     {
         $data = [
@@ -242,6 +229,7 @@ class ProductServiceTest extends TestCase
 
         $product->id = 99;
         $product->name = 'Produk Lama';
+        $product->image = null;
 
         $attributeRelation = $this->createMock(BelongsToMany::class);
 
@@ -279,6 +267,7 @@ class ProductServiceTest extends TestCase
                 'price' => 15000,
                 'stock' => 8,
                 'minimum_stock' => 2,
+                'image' => null,
             ])
             ->willReturnCallback(function ($updatedProduct, $updatedData) {
                 $updatedProduct->name = $updatedData['name'];
@@ -330,32 +319,41 @@ class ProductServiceTest extends TestCase
         $this->assertEquals('Produk Tes Edit', $result->name);
     }
 
-    /**
-     * Menguji proses hapus produk dan pencatatan audit log.
-     */
-    public function test_it_deletes_product_and_records_audit_log(): void
+    public function test_it_deactivates_product_and_records_audit_log(): void
     {
         $product = new Product();
         $product->id = 99;
-        $product->name = 'Produk Tes Hapus';
+        $product->name = 'Produk Tes Nonaktif';
+        $product->is_active = true;
 
         $repository = $this->createMock(ProductRepository::class);
         $auditLogService = $this->createMock(AuditLogService::class);
+
+        $repository->expects($this->once())
+            ->method('findById')
+            ->with(99)
+            ->willReturn($product);
+
+        $repository->expects($this->once())
+            ->method('update')
+            ->with($product, [
+                'is_active' => false,
+            ])
+            ->willReturnCallback(function ($updatedProduct, $data) {
+                $updatedProduct->is_active = $data['is_active'];
+
+                return $updatedProduct;
+            });
 
         $auditLogService->expects($this->once())
             ->method('createLog')
             ->with($this->callback(function (array $log): bool {
                 return $log['user_id'] === 1
-                    && $log['action'] === 'Hapus Produk'
-                    && $log['description'] === 'Menghapus produk Produk Tes Hapus'
+                    && $log['action'] === 'Nonaktifkan Produk'
+                    && $log['description'] === 'Menonaktifkan produk Produk Tes Nonaktif'
                     && $log['auditable_id'] === 99
                     && $log['ip_address'] === '127.0.0.1';
             }));
-
-        $repository->expects($this->once())
-            ->method('delete')
-            ->with($product)
-            ->willReturn(true);
 
         $service = $this->createProductService(
             $repository,
@@ -364,12 +362,66 @@ class ProductServiceTest extends TestCase
             $auditLogService
         );
 
-        $result = $service->deleteProduct(
+        $result = $service->deactivateProduct(
             $product,
             1,
             '127.0.0.1'
         );
 
-        $this->assertTrue($result);
+        $this->assertSame($product, $result);
+        $this->assertFalse($product->is_active);
+    }
+
+    public function test_it_activates_product_and_records_audit_log(): void
+    {
+        $product = new Product();
+        $product->id = 99;
+        $product->name = 'Produk Tes Aktif';
+        $product->is_active = false;
+
+        $repository = $this->createMock(ProductRepository::class);
+        $auditLogService = $this->createMock(AuditLogService::class);
+
+        $repository->expects($this->once())
+            ->method('findById')
+            ->with(99)
+            ->willReturn($product);
+
+        $repository->expects($this->once())
+            ->method('update')
+            ->with($product, [
+                'is_active' => true,
+            ])
+            ->willReturnCallback(function ($updatedProduct, $data) {
+                $updatedProduct->is_active = $data['is_active'];
+
+                return $updatedProduct;
+            });
+
+        $auditLogService->expects($this->once())
+            ->method('createLog')
+            ->with($this->callback(function (array $log): bool {
+                return $log['user_id'] === 1
+                    && $log['action'] === 'Aktifkan Produk'
+                    && $log['description'] === 'Mengaktifkan kembali produk Produk Tes Aktif'
+                    && $log['auditable_id'] === 99
+                    && $log['ip_address'] === '127.0.0.1';
+            }));
+
+        $service = $this->createProductService(
+            $repository,
+            null,
+            null,
+            $auditLogService
+        );
+
+        $result = $service->activateProduct(
+            $product,
+            1,
+            '127.0.0.1'
+        );
+
+        $this->assertSame($product, $result);
+        $this->assertTrue($product->is_active);
     }
 }

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 use App\Models\Outgoing;
 use App\Services\OutgoingService;
 
@@ -28,11 +29,17 @@ class OutgoingController extends Controller
     public function store(Request $request)
     {
         $validated = $request->validate([
-            'product_id' => 'required|exists:products,id',
+            'product_id' => [
+                'required',
+                Rule::exists('products', 'id')
+                    ->where(fn ($query) => $query->where('is_active', true)),
+            ],
             'quantity' => 'required|integer|min:1',
             'outgoing_date' => 'required|date',
             'recipient' => 'nullable|string|max:255',
             'description' => 'nullable|string',
+        ], [
+            'product_id.exists' => 'Produk tidak tersedia atau sudah dinonaktifkan.',
         ]);
 
         $this->outgoingService->createOutgoing(

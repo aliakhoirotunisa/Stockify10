@@ -19,6 +19,12 @@ class Product extends Model
         'price',
         'stock',
         'minimum_stock',
+        'image',
+        'is_active',
+    ];
+
+    protected $casts = [
+        'is_active' => 'boolean',
     ];
 
     // Relasi ke kategori

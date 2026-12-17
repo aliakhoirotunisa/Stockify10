@@ -72,9 +72,9 @@ class SupplierController extends Controller
         );
     }
 
-    public function destroy(Request $request, Supplier $supplier)
+    public function deactivate(Request $request, Supplier $supplier)
     {
-        $this->supplierService->deleteSupplier(
+        $this->supplierService->deactivateSupplier(
             $supplier,
             auth()->id(),
             $request->ip()
@@ -82,7 +82,21 @@ class SupplierController extends Controller
 
         return redirect('/suppliers')->with(
             'success',
-            'Supplier berhasil dihapus!'
+            'Supplier berhasil dinonaktifkan. Riwayat transaksi tetap tersimpan!'
+        );
+    }
+
+    public function activate(Request $request, Supplier $supplier)
+    {
+        $this->supplierService->activateSupplier(
+            $supplier,
+            auth()->id(),
+            $request->ip()
+        );
+
+        return redirect('/suppliers')->with(
+            'success',
+            'Supplier berhasil diaktifkan kembali!'
         );
     }
 }

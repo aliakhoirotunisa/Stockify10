@@ -16,7 +16,9 @@ class OutgoingRepository
 
     public function getProducts()
     {
-        return Product::all();
+        return Product::where('is_active', true)
+            ->orderBy('name')
+            ->get();
     }
 
     public function getProductById($id)
