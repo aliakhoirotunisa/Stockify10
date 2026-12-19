@@ -139,11 +139,12 @@ Route::get('/login', function () {
 */
 
 Route::get('/auth/google', [GoogleAuthController::class, 'redirect'])
+    ->middleware('guest')
     ->name('google.redirect');
 
 Route::get('/auth/google/callback', [GoogleAuthController::class, 'callback'])
+    ->middleware('guest')
     ->name('google.callback');
-
 
 /*
 |--------------------------------------------------------------------------

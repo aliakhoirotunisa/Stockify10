@@ -9,6 +9,7 @@ use App\Services\AuthService;
 use App\Services\AuditLogService;
 use App\Repositories\UserRepository;
 use Illuminate\Support\Facades\Auth;
+use RuntimeException;
 
 class AuthServiceTest extends TestCase
 {
@@ -47,7 +48,9 @@ class AuthServiceTest extends TestCase
             ->with('admin@stockify.com')
             ->andReturn($user);
 
-        $result = $this->authService->findGoogleUser('admin@stockify.com');
+        $result = $this->authService->findGoogleUser(
+            'admin@stockify.com'
+        );
 
         $this->assertSame($user, $result);
     }
@@ -58,7 +61,9 @@ class AuthServiceTest extends TestCase
         $user = new User();
         $user->is_active = true;
 
-        $this->assertTrue($this->authService->isAccountActive($user));
+        $this->assertTrue(
+            $this->authService->isAccountActive($user)
+        );
     }
 
     /** @test */
@@ -67,7 +72,9 @@ class AuthServiceTest extends TestCase
         $user = new User();
         $user->is_active = false;
 
-        $this->assertFalse($this->authService->isAccountActive($user));
+        $this->assertFalse(
+            $this->authService->isAccountActive($user)
+        );
     }
 
     /** @test */
@@ -75,6 +82,7 @@ class AuthServiceTest extends TestCase
     {
         $user = new User();
         $user->id = 1;
+        $user->is_active = true;
 
         Auth::shouldReceive('login')
             ->once()
@@ -98,6 +106,31 @@ class AuthServiceTest extends TestCase
         );
 
         $this->assertSame($user, $result);
+    }
+
+    /** @test */
+    public function it_rejects_google_login_when_account_is_inactive()
+    {
+        $user = new User();
+        $user->id = 2;
+        $user->is_active = false;
+
+        Auth::shouldReceive('login')
+            ->never();
+
+        $this->auditLogService
+            ->shouldNotReceive('createLog');
+
+        $this->expectException(RuntimeException::class);
+
+        $this->expectExceptionMessage(
+            'Akun Anda sudah dinonaktifkan. Silakan hubungi Admin.'
+        );
+
+        $this->authService->loginWithGoogle(
+            $user,
+            '127.0.0.1'
+        );
     }
 
     /** @test */
@@ -187,7 +220,8 @@ class AuthServiceTest extends TestCase
                 'ip_address' => '127.0.0.1',
             ]);
 
-        Auth::shouldReceive('logout')->once();
+        Auth::shouldReceive('logout')
+            ->once();
 
         $this->authService->logout('127.0.0.1');
 
@@ -204,7 +238,8 @@ class AuthServiceTest extends TestCase
         $this->auditLogService
             ->shouldNotReceive('createLog');
 
-        Auth::shouldReceive('logout')->once();
+        Auth::shouldReceive('logout')
+            ->once();
 
         $this->authService->logout('127.0.0.1');
 

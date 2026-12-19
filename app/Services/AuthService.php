@@ -6,6 +6,7 @@ use App\Models\User;
 use App\Repositories\UserRepository;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use RuntimeException;
 
 class AuthService
 {
@@ -36,6 +37,14 @@ class AuthService
     public function loginWithGoogle(User $user, $ipAddress)
     {
         return DB::transaction(function () use ($user, $ipAddress) {
+
+            // Pastikan akun masih aktif sebelum login
+            if (!$this->isAccountActive($user)) {
+                throw new RuntimeException(
+                    'Akun Anda sudah dinonaktifkan. Silakan hubungi Admin.'
+                );
+            }
+
             Auth::login($user);
 
             $this->auditLogService->createLog([
