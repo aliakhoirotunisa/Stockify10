@@ -178,7 +178,7 @@ Pemeriksaan telah mencakup kelengkapan repository, struktur folder, dokumentasi,
 
 Pada pemeriksaan dependensi ditemukan 37 advisori keamanan pada dua package. Untuk menjaga kestabilan aplikasi selama penyelesaian proyek PKL, Laravel 10.50.5 tetap digunakan sementara. Temuan tersebut telah dicatat sebagai risiko yang perlu dievaluasi dan ditindaklanjuti pada tahap pemeliharaan berikutnya.
 
-Dengan demikian, pemeriksaan utama repository telah dilaksanakan dan hasilnya didokumentasikan. Audit administratif dapat diselesaikan setelah validasi akhir laporan dan status Git dilakukan. Namun, penyelesaian audit dokumentasi tidak berarti seluruh advisori keamanan telah diperbaiki atau aplikasi bebas dari risiko keamanan.
+Dengan demikian, pemeriksaan utama repository telah dilaksanakan dan hasilnya didokumentasikan. Audit administratif telah diselesaikan berdasarkan validasi akhir laporan, pemeriksaan status Git, dan pengujian aplikasi. Temuan advisori keamanan Composer tetap dicatat sebagai risiko yang memerlukan tindak lanjut. Namun, penyelesaian audit dokumentasi tidak berarti seluruh advisori keamanan telah diperbaiki atau aplikasi bebas dari risiko keamanan.
 
 Panduan penggunaan aplikasi dan dokumen pendukung PKL lainnya merupakan pekerjaan dokumentasi terpisah yang akan diselesaikan pada tahap berikutnya.
 
